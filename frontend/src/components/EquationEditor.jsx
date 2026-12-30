@@ -52,7 +52,7 @@ export function EquationEditor({
       subtitle={`Supports integers, decimals, and fractions in x up to degree ${MAX_SUPPORTED_DEGREE}.`}
       action={
         <div className="flex items-center gap-2">
-          <Sparkles className="h-3.5 w-3.5 text-[#2449C5]" aria-hidden="true" />
+          <Sparkles className="h-3.5 w-3.5 text-[#0284C7]" aria-hidden="true" />
           <label htmlFor="example-selector" className="sr-only">
             Load example equation
           </label>
@@ -64,7 +64,7 @@ export function EquationEditor({
               const found = EXAMPLE_EQUATIONS.find((ex) => ex.id === e.target.value);
               if (found) onLoadExample(found);
             }}
-            className="h-8 rounded-[10px] border border-[#E5E7EB] bg-white px-2.5 text-xs font-medium text-[#172033] focus:border-[#2449C5] focus:outline-none focus:ring-2 focus:ring-[#3565E8]/20 disabled:cursor-not-allowed disabled:opacity-60"
+            className="h-8 rounded-[10px] border border-[#E2EDF5] bg-white px-2.5 text-xs font-medium text-[#0C4A6E] focus:border-[#0284C7] focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]/20 disabled:cursor-not-allowed disabled:opacity-60"
           >
             <option value="">Choose example…</option>
             {EXAMPLE_EQUATIONS.map((ex) => (
@@ -94,17 +94,17 @@ export function EquationEditor({
               spellCheck={false}
               aria-invalid={Boolean(displayError)}
               aria-describedby={displayError ? "equation-error-msg" : "equation-syntax-help"}
-              className={`h-12 w-full rounded-[10px] border bg-white pl-12 pr-9 font-mono text-[14px] text-[#172033] placeholder:font-sans placeholder:text-xs placeholder:text-[#94A3B8] transition-colors focus:outline-none focus:ring-2 ${
+              className={`h-12 w-full rounded-[10px] border bg-white pl-12 pr-9 font-mono text-[14px] text-[#0C4A6E] placeholder:font-sans placeholder:text-xs placeholder:text-[#94A3B8] transition-colors focus:outline-none focus:ring-2 ${
                 displayError
-                  ? "border-[#101B35] focus:border-[#101B35] focus:ring-[#101B35]/15"
+                  ? "border-[#0C4A6E] focus:border-[#0C4A6E] focus:ring-[#0C4A6E]/15"
                   : liveCheck?.ok
-                    ? "border-[#3565E8] focus:border-[#2449C5] focus:ring-[#3565E8]/20"
-                    : "border-[#E5E7EB] focus:border-[#2449C5] focus:ring-[#3565E8]/20"
+                    ? "border-[#0EA5E9] focus:border-[#0284C7] focus:ring-[#0EA5E9]/20"
+                    : "border-[#E2EDF5] focus:border-[#0284C7] focus:ring-[#0EA5E9]/20"
               }`}
             />
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 border-r border-[#E5E7EB] pr-2 font-serif text-sm italic text-[#64748B]"
+              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 border-r border-[#E2EDF5] pr-2 font-serif text-sm italic text-[#64748B]"
             >
               ƒ(x)
             </span>
@@ -114,9 +114,9 @@ export function EquationEditor({
                 title={liveCheck.ok ? "Valid polynomial syntax" : liveCheck.error.message}
               >
                 {liveCheck.ok ? (
-                  <CheckCircle2 className="h-4 w-4 text-[#2449C5]" aria-hidden="true" />
+                  <CheckCircle2 className="h-4 w-4 text-[#0284C7]" aria-hidden="true" />
                 ) : (
-                  <AlertCircle className="h-4 w-4 text-[#101B35]" aria-hidden="true" />
+                  <AlertCircle className="h-4 w-4 text-[#0C4A6E]" aria-hidden="true" />
                 )}
               </span>
             )}
@@ -151,14 +151,14 @@ export function EquationEditor({
           <div
             id="equation-error-msg"
             role="alert"
-            className="flex items-start gap-2.5 rounded-[10px] border border-[#101B35]/30 bg-[#EEF3FF] px-3.5 py-2.5 text-xs text-[#172033]"
+            className="flex items-start gap-2.5 rounded-[10px] border border-[#0C4A6E]/30 bg-[#F0F9FF] px-3.5 py-2.5 text-xs text-[#0C4A6E]"
           >
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#101B35]" aria-hidden="true" />
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#0C4A6E]" aria-hidden="true" />
             <div className="min-w-0">
-              <p className="font-semibold text-[#101B35]">
+              <p className="font-semibold text-[#0C4A6E]">
                 {displayError}
                 {typeof validationPosition === "number" && (
-                  <span className="ml-1.5 font-mono text-[11px] font-normal text-[#2449C5]">
+                  <span className="ml-1.5 font-mono text-[11px] font-normal text-[#0284C7]">
                     (col {validationPosition + 1})
                   </span>
                 )}

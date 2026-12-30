@@ -26,11 +26,11 @@ export function SubstitutionMethodSection({
     : `${reducedLatex} = 0`;
 
   return (
-    <section className="overflow-hidden rounded-2xl border border-[#C7D6F7] bg-white shadow-[0_2px_12px_rgba(23,59,112,0.04)]">
-      <div className="h-1.5 w-full bg-[#101B35]" />
+    <section className="overflow-hidden rounded-2xl border border-[#BAE6FD] bg-white shadow-[0_2px_12px_rgba(23,59,112,0.04)]">
+      <div className="h-1.5 w-full bg-[#0C4A6E]" />
 
       {/* Header + 3-Stage Transformation Pipeline */}
-      <div className="border-b border-slate-100 bg-[#EEF3FF]/45 px-5 py-4 sm:px-6">
+      <div className="border-b border-slate-100 bg-[#F0F9FF]/45 px-5 py-4 sm:px-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
@@ -46,7 +46,7 @@ export function SubstitutionMethodSection({
                 </Badge>
               )}
             </div>
-            <h3 className="mt-2 text-lg font-bold tracking-tight text-[#101B35]">
+            <h3 className="mt-2 text-lg font-bold tracking-tight text-[#0C4A6E]">
               {config.name}
             </h3>
             <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-600">
@@ -66,40 +66,40 @@ export function SubstitutionMethodSection({
 
         {/* Horizontal 3-Stage Transformation Flow */}
         <div className="mt-4 grid grid-cols-1 items-center gap-2 md:grid-cols-[1fr_auto_1fr_auto_1fr]">
-          <div className="rounded-xl border border-[#D6E0FA] bg-white px-4 py-3">
+          <div className="rounded-xl border border-[#BAE6FD] bg-white px-4 py-3">
             <span className="text-[9.5px] font-semibold uppercase tracking-wider text-slate-500">
               Stage 1 · Original Reciprocal
             </span>
-            <div className="mt-1.5 overflow-x-auto text-[#101B35]">
+            <div className="mt-1.5 overflow-x-auto text-[#0C4A6E]">
               <MathFormula latex={solve.analysis.latex} className="text-xs font-semibold" />
             </div>
           </div>
 
           <div className="hidden justify-center md:flex">
-            <ArrowRight className="h-4 w-4 text-[#2449C5]" aria-hidden="true" />
+            <ArrowRight className="h-4 w-4 text-[#0284C7]" aria-hidden="true" />
           </div>
 
-          <div className="rounded-xl border border-[#93C5FD] bg-[#101B35] px-4 py-3 text-white">
-            <span className="text-[9.5px] font-semibold uppercase tracking-wider text-[#93C5FD]">
+          <div className="rounded-xl border border-[#7DD3FC] bg-[#0C4A6E] px-4 py-3 text-white">
+            <span className="text-[9.5px] font-semibold uppercase tracking-wider text-[#7DD3FC]">
               Stage 2 · Substitution Map
             </span>
             <div className="mt-1.5">
               <MathFormula latex="y = x + \frac{1}{x}" className="text-sm font-semibold" />
             </div>
-            <p className="mt-1 font-mono text-[10px] text-[#D6E0FA]">
+            <p className="mt-1 font-mono text-[10px] text-[#BAE6FD]">
               x² + 1/x² = y² − 2
             </p>
           </div>
 
           <div className="hidden justify-center md:flex">
-            <ArrowRight className="h-4 w-4 text-[#2449C5]" aria-hidden="true" />
+            <ArrowRight className="h-4 w-4 text-[#0284C7]" aria-hidden="true" />
           </div>
 
-          <div className="rounded-xl border border-[#C7D6F7] bg-white px-4 py-3">
-            <span className="text-[9.5px] font-semibold uppercase tracking-wider text-[#2449C5]">
+          <div className="rounded-xl border border-[#BAE6FD] bg-white px-4 py-3">
+            <span className="text-[9.5px] font-semibold uppercase tracking-wider text-[#0284C7]">
               Stage 3 · Reduced Quadratic
             </span>
-            <div className="mt-1.5 overflow-x-auto text-[#101B35]">
+            <div className="mt-1.5 overflow-x-auto text-[#0C4A6E]">
               {reducedLatex ? (
                 <MathFormula latex={reducedDisplay} className="text-xs font-semibold" />
               ) : (
@@ -111,16 +111,16 @@ export function SubstitutionMethodSection({
 
         {/* Computed Intermediate y-Roots */}
         {yRoots.length > 0 && (
-          <div className="mt-3 flex flex-wrap items-center gap-2 rounded-lg border border-[#D6E0FA] bg-white px-3.5 py-2 text-xs">
-            <span className="text-[10px] font-semibold uppercase tracking-wide text-[#101B35]">
+          <div className="mt-3 flex flex-wrap items-center gap-2 rounded-lg border border-[#BAE6FD] bg-white px-3.5 py-2 text-xs">
+            <span className="text-[10px] font-semibold uppercase tracking-wide text-[#0C4A6E]">
               Intermediate y-roots:
             </span>
             {yRoots.map((yr, idx) => (
               <span
                 key={idx}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[#C7D6F7] bg-[#EEF3FF] px-2.5 py-0.5 text-[#101B35]"
+                className="inline-flex items-center gap-1.5 rounded-md border border-[#BAE6FD] bg-[#F0F9FF] px-2.5 py-0.5 text-[#0C4A6E]"
               >
-                <span className="text-[10px] font-semibold text-[#2449C5]">y{idx + 1} =</span>
+                <span className="text-[10px] font-semibold text-[#0284C7]">y{idx + 1} =</span>
                 {yr.exact_latex ? (
                   <MathFormula latex={yr.exact_latex} className="text-[11px]" />
                 ) : (
@@ -152,7 +152,7 @@ export function SubstitutionMethodSection({
 
         <div className="order-1 space-y-4 lg:order-2 lg:col-span-6">
           <div>
-            <h4 className="mb-2.5 text-xs font-semibold uppercase tracking-wide text-[#101B35]">
+            <h4 className="mb-2.5 text-xs font-semibold uppercase tracking-wide text-[#0C4A6E]">
               Reduction &amp; Back-Substitution ({methodDetail.steps.length} steps)
             </h4>
             <MethodStepList steps={methodDetail.steps} />

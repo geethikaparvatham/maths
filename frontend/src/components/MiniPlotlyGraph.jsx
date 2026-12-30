@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { Grid, Hand, LoaderCircle, Maximize2, ZoomIn, ZoomOut } from "lucide-react";
 
 const ACCENT_LINE = {
-  primary: "#2449C5",
-  navy: "#101B35",
-  royal: "#3565E8",
-  sky: "#3B82F6",
+  primary: "#0284C7",
+  navy: "#0C4A6E",
+  royal: "#0EA5E9",
+  sky: "#0EA5E9",
 };
 
 /**
@@ -115,8 +115,8 @@ export function MiniPlotlyGraph({
       type: "scatter",
       text: simpleExact.map((m) => (m.exactText && m.exactText.length <= 6 ? m.exactText : m.x.toFixed(2))),
       textposition: "top center",
-      textfont: { size: 9.5, color: "#101B35" },
-      marker: { size: 9, color: "#2449C5", symbol: "circle", line: { color: "#FFFFFF", width: 1.8 } },
+      textfont: { size: 9.5, color: "#0C4A6E" },
+      marker: { size: 9, color: "#0284C7", symbol: "circle", line: { color: "#FFFFFF", width: 1.8 } },
       hovertemplate: simpleExact.map((m) => rootHover(m, "Exact Real Root")),
     };
 
@@ -127,8 +127,8 @@ export function MiniPlotlyGraph({
       type: "scatter",
       text: repeatedExact.map((m) => `${m.exactText || m.x.toFixed(2)} (×${m.multiplicity})`),
       textposition: "top center",
-      textfont: { size: 9.5, color: "#101B35" },
-      marker: { size: 10, color: "#101B35", symbol: "diamond", line: { color: "#FFFFFF", width: 1.8 } },
+      textfont: { size: 9.5, color: "#0C4A6E" },
+      marker: { size: 10, color: "#0C4A6E", symbol: "diamond", line: { color: "#FFFFFF", width: 1.8 } },
       hovertemplate: repeatedExact.map((m) => rootHover(m, "Repeated Root")),
     };
 
@@ -139,8 +139,8 @@ export function MiniPlotlyGraph({
       type: "scatter",
       text: numericOnly.map((m) => `≈ ${m.x.toFixed(3)}`),
       textposition: "top center",
-      textfont: { size: 9.5, color: "#3565E8" },
-      marker: { size: 9.5, color: "#EEF3FF", symbol: "circle", line: { color: "#3B82F6", width: 2.2 } },
+      textfont: { size: 9.5, color: "#0EA5E9" },
+      marker: { size: 9.5, color: "#F0F9FF", symbol: "circle", line: { color: "#0EA5E9", width: 2.2 } },
       hovertemplate: numericOnly.map((m) => rootHover(m, "Numerical Root")),
     };
 
@@ -153,7 +153,7 @@ export function MiniPlotlyGraph({
       y: maxTP.map((t) => t.y),
       mode: "markers",
       type: "scatter",
-      marker: { size: 9, color: "#1E40AF", symbol: "triangle-up", line: { color: "#FFFFFF", width: 1.4 } },
+      marker: { size: 9, color: "#0369A1", symbol: "triangle-up", line: { color: "#FFFFFF", width: 1.4 } },
       hovertemplate: maxTP.map((t) => `<b>Local Maximum</b><br>(${Number(t.x).toFixed(3)}, ${Number(t.y).toFixed(3)})<extra></extra>`),
     };
 
@@ -162,7 +162,7 @@ export function MiniPlotlyGraph({
       y: minTP.map((t) => t.y),
       mode: "markers",
       type: "scatter",
-      marker: { size: 9, color: "#60A5FA", symbol: "triangle-down", line: { color: "#101B35", width: 1.1 } },
+      marker: { size: 9, color: "#38BDF8", symbol: "triangle-down", line: { color: "#0C4A6E", width: 1.1 } },
       hovertemplate: minTP.map((t) => `<b>Local Minimum</b><br>(${Number(t.x).toFixed(3)}, ${Number(t.y).toFixed(3)})<extra></extra>`),
     };
 
@@ -184,7 +184,7 @@ export function MiniPlotlyGraph({
         const xLeft = Math.min(r1.approx_real, r2.approx_real);
         const xRight = Math.max(r1.approx_real, r2.approx_real);
         const yLevel = -(0.14 + idx * 0.16) * ySpan;
-        const lineStroke = idx === 0 ? "#101B35" : "#3B82F6";
+        const lineStroke = idx === 0 ? "#0C4A6E" : "#0EA5E9";
 
         shapes.push({
           type: "line",
@@ -272,7 +272,7 @@ export function MiniPlotlyGraph({
   };
 
   return (
-    <div className="overflow-hidden rounded-xl border border-[#D6E0FA] bg-white">
+    <div className="overflow-hidden rounded-xl border border-[#BAE6FD] bg-white">
       <div className="flex items-center justify-between gap-2 border-b border-slate-100 bg-[#F8FAFC] px-2.5 py-1.5">
         <div className="flex items-center gap-1">
           <button
@@ -282,8 +282,8 @@ export function MiniPlotlyGraph({
             title="Toggle gridlines"
             className={`inline-flex h-6 items-center gap-1 rounded border px-1.5 text-[10.5px] font-medium transition-colors ${
               showGrid
-                ? "border-[#C7D6F7] bg-[#EEF3FF] text-[#101B35]"
-                : "border-slate-200 bg-white text-slate-600 hover:bg-[#EEF3FF]"
+                ? "border-[#BAE6FD] bg-[#F0F9FF] text-[#0C4A6E]"
+                : "border-slate-200 bg-white text-slate-600 hover:bg-[#F0F9FF]"
             }`}
           >
             <Grid className="h-3 w-3" aria-hidden="true" />
@@ -296,8 +296,8 @@ export function MiniPlotlyGraph({
             title="Switch Pan / Box Zoom"
             className={`inline-flex h-6 items-center gap-1 rounded border px-1.5 text-[10.5px] font-medium transition-colors ${
               dragMode === "pan"
-                ? "border-slate-200 bg-white text-[#101B35] hover:bg-[#EEF3FF]"
-                : "border-[#93C5FD] bg-[#D6E0FA] text-[#101B35]"
+                ? "border-slate-200 bg-white text-[#0C4A6E] hover:bg-[#F0F9FF]"
+                : "border-[#7DD3FC] bg-[#BAE6FD] text-[#0C4A6E]"
             }`}
           >
             <Hand className="h-3 w-3" aria-hidden="true" />
@@ -311,7 +311,7 @@ export function MiniPlotlyGraph({
             onClick={() => handleZoom(0.68)}
             title="Zoom in"
             aria-label="Zoom in"
-            className="inline-flex h-6 w-6 items-center justify-center rounded border border-slate-200 bg-white text-[#101B35] hover:border-[#C7D6F7] hover:bg-[#EEF3FF]"
+            className="inline-flex h-6 w-6 items-center justify-center rounded border border-slate-200 bg-white text-[#0C4A6E] hover:border-[#BAE6FD] hover:bg-[#F0F9FF]"
           >
             <ZoomIn className="h-3 w-3" aria-hidden="true" />
           </button>
@@ -320,7 +320,7 @@ export function MiniPlotlyGraph({
             onClick={() => handleZoom(1.45)}
             title="Zoom out"
             aria-label="Zoom out"
-            className="inline-flex h-6 w-6 items-center justify-center rounded border border-slate-200 bg-white text-[#101B35] hover:border-[#C7D6F7] hover:bg-[#EEF3FF]"
+            className="inline-flex h-6 w-6 items-center justify-center rounded border border-slate-200 bg-white text-[#0C4A6E] hover:border-[#BAE6FD] hover:bg-[#F0F9FF]"
           >
             <ZoomOut className="h-3 w-3" aria-hidden="true" />
           </button>
@@ -329,7 +329,7 @@ export function MiniPlotlyGraph({
             onClick={handleReset}
             title="Reset graph view"
             aria-label="Reset graph view"
-            className="inline-flex h-6 w-6 items-center justify-center rounded border border-slate-200 bg-white text-[#101B35] hover:border-[#C7D6F7] hover:bg-[#EEF3FF]"
+            className="inline-flex h-6 w-6 items-center justify-center rounded border border-slate-200 bg-white text-[#0C4A6E] hover:border-[#BAE6FD] hover:bg-[#F0F9FF]"
           >
             <Maximize2 className="h-3 w-3" aria-hidden="true" />
           </button>
@@ -340,7 +340,7 @@ export function MiniPlotlyGraph({
         <div ref={plotRef} className={`${heightClass} w-full`} />
         {!plotlyReady && (
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-white/80">
-            <LoaderCircle className="h-4 w-4 animate-spin text-[#2449C5]" aria-hidden="true" />
+            <LoaderCircle className="h-4 w-4 animate-spin text-[#0284C7]" aria-hidden="true" />
           </div>
         )}
       </div>
@@ -353,23 +353,23 @@ function buildLayout(xRange, yRange, showGrid, dragMode, shapes, annotations) {
     margin: { t: 14, r: 14, b: 32, l: 42 },
     paper_bgcolor: "#ffffff",
     plot_bgcolor: "#ffffff",
-    font: { family: "Inter, ui-sans-serif, system-ui, sans-serif", color: "#334155" },
+    font: { family: "Inter, ui-sans-serif, system-ui, sans-serif", color: "#164E63" },
     showlegend: false,
     dragmode: dragMode,
     shapes,
     annotations,
     hoverlabel: {
-      bgcolor: "#101B35",
-      bordercolor: "#101B35",
-      font: { family: "JetBrains Mono, ui-monospace, monospace", size: 10.5, color: "#EEF3FF" },
+      bgcolor: "#0C4A6E",
+      bordercolor: "#0C4A6E",
+      font: { family: "JetBrains Mono, ui-monospace, monospace", size: 10.5, color: "#F0F9FF" },
     },
     xaxis: {
       title: { text: "x", font: { size: 10.5, color: "#475569" }, standoff: 4 },
       range: xRange,
       showgrid: showGrid,
-      gridcolor: "#EEF3FF",
+      gridcolor: "#F0F9FF",
       zeroline: true,
-      zerolinecolor: "#101B35",
+      zerolinecolor: "#0C4A6E",
       zerolinewidth: 1.15,
       tickfont: { size: 9.5, color: "#64748B" },
     },
@@ -377,9 +377,9 @@ function buildLayout(xRange, yRange, showGrid, dragMode, shapes, annotations) {
       title: { text: "P(x)", font: { size: 10.5, color: "#475569" }, standoff: 4 },
       range: yRange,
       showgrid: showGrid,
-      gridcolor: "#EEF3FF",
+      gridcolor: "#F0F9FF",
       zeroline: true,
-      zerolinecolor: "#101B35",
+      zerolinecolor: "#0C4A6E",
       zerolinewidth: 1.15,
       tickfont: { size: 9.5, color: "#64748B" },
     },

@@ -93,7 +93,7 @@ export function ArgandPlaneGraph({ roots = [] }) {
       type: "scatter",
       fill: "toself",
       fillcolor: "rgba(37, 99, 235, 0.04)",
-      line: { color: "#93C5FD", width: 1.15, dash: "dash" },
+      line: { color: "#7DD3FC", width: 1.15, dash: "dash" },
       hoverinfo: "skip",
     };
 
@@ -110,7 +110,7 @@ export function ArgandPlaneGraph({ roots = [] }) {
       y: pairLineY,
       mode: "lines",
       type: "scatter",
-      line: { color: "#3B82F6", width: 1.2, dash: "dot" },
+      line: { color: "#0EA5E9", width: 1.2, dash: "dot" },
       hoverinfo: "skip",
     };
 
@@ -136,7 +136,7 @@ export function ArgandPlaneGraph({ roots = [] }) {
       type: "scatter",
       marker: {
         size: 9,
-        color: "#101B35",
+        color: "#0C4A6E",
         symbol: realRoots.map((r) => (r.multiplicity > 1 ? "diamond" : "circle")),
         line: { color: "#ffffff", width: 1.8 },
       },
@@ -151,7 +151,7 @@ export function ArgandPlaneGraph({ roots = [] }) {
       type: "scatter",
       marker: {
         size: 10,
-        color: "#2449C5",
+        color: "#0284C7",
         symbol: "circle",
         line: { color: "#ffffff", width: 1.8 },
       },
@@ -185,7 +185,7 @@ export function ArgandPlaneGraph({ roots = [] }) {
         <div ref={plotRef} className="h-[250px] w-full" />
         {!plotlyReady && (
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center gap-2 bg-white/80 text-xs text-slate-500">
-            <LoaderCircle className="h-4 w-4 animate-spin text-[#2449C5]" aria-hidden="true" />
+            <LoaderCircle className="h-4 w-4 animate-spin text-[#0284C7]" aria-hidden="true" />
             <span>Initializing Argand plane…</span>
           </div>
         )}
@@ -194,27 +194,27 @@ export function ArgandPlaneGraph({ roots = [] }) {
       <div className="space-y-2 border-t border-slate-100 bg-[#F8FAFC] px-4 py-2.5 text-[11px] text-slate-600">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#101B35]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#0C4A6E]" />
             Real root (Im = 0)
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#2449C5]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#0284C7]" />
             Complex root
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-4 border-t border-dashed border-[#60A5FA]" />
+            <span className="w-4 border-t border-dashed border-[#38BDF8]" />
             Unit circle |z| = 1
           </span>
         </div>
 
         {conjugatePairs.length > 0 && (
           <div className="space-y-1">
-            <span className="font-semibold text-[#101B35]">Conjugate pairs:</span>
+            <span className="font-semibold text-[#0C4A6E]">Conjugate pairs:</span>
             <div className="flex flex-wrap gap-1.5">
               {conjugatePairs.map(([a, b], idx) => (
                 <span
                   key={idx}
-                  className="rounded-md border border-[#C7D6F7] bg-[#EEF3FF] px-2 py-0.5 font-mono text-[10px] text-[#101B35]"
+                  className="rounded-md border border-[#BAE6FD] bg-[#F0F9FF] px-2 py-0.5 font-mono text-[10px] text-[#0C4A6E]"
                 >
                   ({a.approx_real.toFixed(3)} ± {Math.abs(a.approx_imag).toFixed(3)}i)
                   {a.is_unit_circle ? " · |z|=1" : ""}
@@ -239,19 +239,19 @@ function buildArgandLayout(bound) {
     margin: { t: 18, r: 18, b: 40, l: 50 },
     paper_bgcolor: "#ffffff",
     plot_bgcolor: "#ffffff",
-    font: { family: "Inter, ui-sans-serif, system-ui, sans-serif", color: "#334155" },
+    font: { family: "Inter, ui-sans-serif, system-ui, sans-serif", color: "#164E63" },
     showlegend: false,
     hoverlabel: {
-      bgcolor: "#101B35",
-      bordercolor: "#101B35",
-      font: { family: "JetBrains Mono, ui-monospace, monospace", size: 11, color: "#EEF3FF" },
+      bgcolor: "#0C4A6E",
+      bordercolor: "#0C4A6E",
+      font: { family: "JetBrains Mono, ui-monospace, monospace", size: 11, color: "#F0F9FF" },
     },
     xaxis: {
       title: { text: "Re(z)", font: { size: 11, color: "#475569" } },
       range: [-bound, bound],
-      gridcolor: "#EEF3FF",
+      gridcolor: "#F0F9FF",
       zeroline: true,
-      zerolinecolor: "#101B35",
+      zerolinecolor: "#0C4A6E",
       zerolinewidth: 1.25,
       tickfont: { size: 10.5, color: "#64748b" },
     },
@@ -260,9 +260,9 @@ function buildArgandLayout(bound) {
       range: [-bound, bound],
       scaleanchor: "x",
       scaleratio: 1,
-      gridcolor: "#EEF3FF",
+      gridcolor: "#F0F9FF",
       zeroline: true,
-      zerolinecolor: "#101B35",
+      zerolinecolor: "#0C4A6E",
       zerolinewidth: 1.25,
       tickfont: { size: 10.5, color: "#64748b" },
     },

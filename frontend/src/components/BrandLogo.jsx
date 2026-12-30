@@ -13,12 +13,12 @@ export function BrandLogo({ collapsed = false, onClick }) {
       }`}
       title="Smart Equation Solver & Graph Analyzer"
     >
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-gradient-to-br from-[#101B35] to-[#2449C5] text-white shadow-[0_2px_8px_rgba(41,77,196,0.24)]">
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-gradient-to-br from-[#0C4A6E] to-[#0284C7] text-white shadow-[0_2px_8px_rgba(2,132,199,0.24)]">
         <Calculator className="h-[18px] w-[18px]" aria-hidden="true" />
       </div>
       {!collapsed && (
         <div className="min-w-0">
-          <div className="truncate text-[14px] font-bold leading-tight tracking-tight text-[#172033]">
+          <div className="truncate text-[14px] font-bold leading-tight tracking-tight text-[#0C4A6E]">
             Smart Solver
           </div>
           <div className="truncate text-[11px] font-medium text-[#64748B]">

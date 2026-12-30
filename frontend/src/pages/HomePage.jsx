@@ -1,151 +1,100 @@
 import { Link } from "react-router-dom";
-import {
-  Activity,
-  ArrowRight,
-  Calculator,
-  GitBranch,
-  Layers,
-  LineChart,
-  Sigma,
-} from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowRight, Calculator } from "lucide-react";
 import { MathFormula } from "../components/MathFormula.jsx";
 
-const DASHBOARD_CARDS = [
-  {
-    to: "/solver",
-    icon: Calculator,
-    title: "Equation Solver",
-    description: "Enter any polynomial to solve, analyze, verify, and plot instantly.",
-    formula: "a_n x^n + \\cdots + a_1 x + a_0 = 0",
-  },
-  {
-    to: "/methods/factorization",
-    icon: GitBranch,
-    title: "Factorization Method",
-    description: "Decompose polynomials into rational factors and solve each factor.",
-    formula: "(x - 2)(x - 1)(x + 1)(x + 2) = 0",
-  },
-  {
-    to: "/methods/substitution",
-    icon: Sigma,
-    title: "Substitution Method",
-    description: "Halve reciprocal equation degree with the substitution y = x + 1/x.",
-    formula: "y = x + \\tfrac{1}{x} \\;\\Rightarrow\\; R(y) = 0",
-  },
-  {
-    to: "/methods/symmetrical",
-    icon: Layers,
-    title: "Symmetry-Based Method",
-    description: "Exploit coefficient symmetry to identify paired reciprocal roots.",
-    formula: "P(x) = x^n P\\!\\left(\\tfrac{1}{x}\\right)",
-  },
-  {
-    to: "/methods/numerical",
-    icon: Activity,
-    title: "Numerical Method",
-    description: "Compute high-precision approximate roots with residual verification.",
-    formula: "|P(r)| < 10^{-12}",
-  },
-  {
-    to: "/graphs",
-    icon: LineChart,
-    title: "Graph Analysis",
-    description: "Inspect curves, roots, turning points, derivatives, and intervals.",
-    formula: "P'(x) = 0,\\quad P''(x)",
-  },
+const BG_EQUATIONS = [
+  { latex: "P(x) = x^n P\\!\\left(\\tfrac{1}{x}\\right)", className: "left-[5%] top-[10%] -rotate-6 text-lg sm:text-2xl opacity-[0.52]" },
+  { latex: "x^4 - 5x^2 + 4 = 0", className: "right-[6%] top-[12%] rotate-6 text-base sm:text-xl opacity-[0.48]" },
+  { latex: "y = x + \\frac{1}{x}", className: "left-[8%] top-[36%] rotate-3 text-lg sm:text-2xl opacity-[0.46]" },
+  { latex: "x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}", className: "right-[5%] top-[38%] -rotate-3 text-base sm:text-xl opacity-[0.48]" },
+  { latex: "x^2 + \\frac{1}{x^2} = y^2 - 2", className: "left-[4%] bottom-[26%] -rotate-3 text-base sm:text-xl opacity-[0.46]" },
+  { latex: "P'(x) = 0", className: "right-[11%] bottom-[28%] rotate-6 text-lg sm:text-2xl opacity-[0.52]" },
+  { latex: "\\sum_{k=0}^{n} a_k x^k = 0", className: "left-[12%] bottom-[10%] rotate-2 text-base sm:text-xl opacity-[0.46]" },
+  { latex: "r \\cdot \\frac{1}{r} = 1", className: "right-[16%] bottom-[11%] -rotate-6 text-lg sm:text-2xl opacity-[0.52]" },
+  { latex: "x^5 - x - 1 = 0", className: "left-[32%] top-[7%] rotate-3 text-sm sm:text-lg opacity-[0.42]" },
+  { latex: "P''(x) > 0", className: "right-[30%] top-[8%] -rotate-3 text-sm sm:text-lg opacity-[0.42]" },
+  { latex: "x^6 - 7x^3 + 1 = 0", className: "left-[34%] bottom-[8%] -rotate-2 text-sm sm:text-lg opacity-[0.42]" },
+  { latex: "\\lim_{x \\to \\infty} P(x)", className: "right-[34%] bottom-[9%] rotate-3 text-sm sm:text-lg opacity-[0.42]" },
 ];
 
 /**
- * EquationLab-inspired Home Dashboard featuring a navy-to-royal-blue gradient
- * hero banner and a balanced 3-column grid of clickable mathematical feature cards.
+ * Clean full-screen landing Home page featuring a subtle mathematical equation
+ * watermark backdrop, brand icon, title, and Get Started button (Sky Blue theme).
  */
 export function HomePage() {
   return (
-    <div className="space-y-6">
-      {/* Dark navy to royal blue gradient hero banner */}
-      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#101B35] via-[#1A3168] to-[#2449C5] px-6 py-9 text-white shadow-[0_10px_30px_rgba(16,27,53,0.16)] sm:px-10 sm:py-11">
-        {/* Subtle decorative mathematical grid lines */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-[0.07]"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)",
-            backgroundSize: "34px 34px",
-          }}
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-b from-[#E0F2FE] via-[#F0F9FF] to-white px-5 py-12">
+      {/* Subtle coordinate grid backdrop */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.55]"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, rgba(2,132,199,0.09) 1px, transparent 1px), linear-gradient(to bottom, rgba(2,132,199,0.09) 1px, transparent 1px)",
+          backgroundSize: "40px 40px",
+        }}
+      />
+
+      {/* Soft decorative polynomial curve silhouette */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1200 500"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] w-full opacity-[0.36]"
+      >
+        <path
+          d="M -20 420 C 160 120, 260 440, 420 260 C 560 95, 690 410, 860 200 C 980 55, 1080 280, 1220 90"
+          fill="none"
+          stroke="#0284C7"
+          strokeWidth="2.5"
         />
+        <path
+          d="M -20 340 C 190 470, 320 140, 520 320 C 700 470, 840 120, 1220 260"
+          fill="none"
+          stroke="#0C4A6E"
+          strokeWidth="1.5"
+          strokeDasharray="6 8"
+        />
+      </svg>
 
-        <div className="relative max-w-2xl space-y-4">
-          <span className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.09em] text-blue-100">
-            Smart Equation Solver Workspace
-          </span>
-
-          <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Welcome to Smart Solver
-          </h2>
-
-          <p className="max-w-xl text-sm leading-relaxed text-blue-100/90 sm:text-[15px]">
-            Solve polynomial equations, explore four solving methods, analyse roots and visualize mathematical graphs interactively.
-          </p>
-
-          <div className="pt-2">
-            <Link
-              to="/solver"
-              className="inline-flex h-11 items-center gap-2 rounded-[10px] bg-white px-5 text-xs font-semibold tracking-wide text-[#101B35] shadow-[0_4px_14px_rgba(16,27,53,0.22)] transition-all hover:bg-[#EEF3FF] hover:text-[#2449C5] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
-            >
-              <span>Open Equation Solver</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+      {/* Scattered KaTeX mathematics equations */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden select-none">
+        {BG_EQUATIONS.map((eq, idx) => (
+          <div
+            key={idx}
+            className={`absolute whitespace-nowrap font-medium text-[#0C4A6E] ${eq.className}`}
+          >
+            <MathFormula latex={eq.latex} />
           </div>
+        ))}
+      </div>
+
+      {/* Centered foreground title & Get Started button */}
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-10 w-full max-w-2xl text-center"
+      >
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0C4A6E] to-[#0284C7] text-white shadow-[0_10px_28px_rgba(2,132,199,0.28)]">
+          <Calculator className="h-8 w-8" aria-hidden="true" />
         </div>
-      </section>
 
-      {/* Balanced 3-column feature card grid */}
-      <section aria-label="Mathematical modules">
-        <div className="mb-3.5 flex items-center justify-between">
-          <h3 className="text-sm font-semibold tracking-tight text-[#172033]">
-            Mathematical Modules
-          </h3>
-          <span className="text-xs text-[#64748B]">6 modules</span>
+        <h1 className="mt-7 text-3xl font-bold tracking-tight text-[#0C4A6E] sm:text-5xl sm:leading-[1.15]">
+          Smart Equation Solver &amp; Graph Analyzer
+        </h1>
+
+        <div className="mt-9">
+          <Link
+            to="/solver"
+            className="inline-flex h-12 items-center gap-2.5 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#0EA5E9] px-8 text-sm font-semibold text-white shadow-[0_8px_22px_rgba(2,132,199,0.28)] transition-all hover:from-[#0369A1] hover:to-[#0284C7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0EA5E9]/50"
+          >
+            <span>Get Started</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
-
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {DASHBOARD_CARDS.map((card) => {
-            const Icon = card.icon;
-            return (
-              <Link
-                key={card.to}
-                to={card.to}
-                className="group flex flex-col justify-between rounded-xl border border-[#E5E7EB] bg-white p-5 shadow-[0_1px_3px_rgba(16,29,56,0.035),0_4px_12px_rgba(16,29,56,0.02)] transition-all duration-150 hover:border-[#C7D6F7] hover:shadow-[0_6px_20px_rgba(41,77,196,0.08)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3565E8]/35"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-[#EEF3FF] text-[#2449C5] transition-colors group-hover:bg-[#2449C5] group-hover:text-white">
-                      <Icon className="h-[19px] w-[19px]" aria-hidden="true" />
-                    </div>
-                    <ArrowRight
-                      className="h-4 w-4 text-[#94A3B8] transition-all group-hover:translate-x-0.5 group-hover:text-[#2449C5]"
-                      aria-hidden="true"
-                    />
-                  </div>
-
-                  <h4 className="mt-4 text-[15px] font-semibold tracking-tight text-[#172033] group-hover:text-[#2449C5]">
-                    {card.title}
-                  </h4>
-
-                  <p className="mt-1 text-xs leading-relaxed text-[#64748B]">
-                    {card.description}
-                  </p>
-                </div>
-
-                <div className="mt-4 overflow-x-auto rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] px-3 py-2 text-[#101B35]">
-                  <MathFormula latex={card.formula} className="text-[11.5px]" />
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
+      </motion.div>
     </div>
   );
 }

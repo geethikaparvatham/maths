@@ -83,9 +83,9 @@ export function GraphAnalysisPanel({ analysis, compact = false }) {
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5 font-semibold text-slate-900">
                       {pt.kind === "local_maximum" ? (
-                        <ArrowUpRight className="h-3.5 w-3.5 text-[#101B35]" aria-hidden="true" />
+                        <ArrowUpRight className="h-3.5 w-3.5 text-[#0C4A6E]" aria-hidden="true" />
                       ) : pt.kind === "local_minimum" ? (
-                        <ArrowDownRight className="h-3.5 w-3.5 text-[#2449C5]" aria-hidden="true" />
+                        <ArrowDownRight className="h-3.5 w-3.5 text-[#0284C7]" aria-hidden="true" />
                       ) : null}
                       <span>{pt.label}</span>
                     </div>
@@ -139,10 +139,10 @@ export function GraphAnalysisPanel({ analysis, compact = false }) {
               {analysis.x_intercepts.map((ix, idx) => (
                 <span
                   key={idx}
-                  className="inline-flex items-center gap-1 rounded-md border border-[#C7D6F7] bg-[#EEF3FF] px-2.5 py-1 text-[11px] text-[#101B35]"
+                  className="inline-flex items-center gap-1 rounded-md border border-[#BAE6FD] bg-[#F0F9FF] px-2.5 py-1 text-[11px] text-[#0C4A6E]"
                 >
                   <MathFormula latex={ix.latex} />
-                  <span className="text-[10px] text-[#2449C5]">
+                  <span className="text-[10px] text-[#0284C7]">
                     · {ix.behavior}
                     {ix.multiplicity > 1 ? ` (×${ix.multiplicity})` : ""}
                   </span>

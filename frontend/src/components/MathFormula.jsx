@@ -23,7 +23,7 @@ export function MathFormula({ latex, displayMode = false, className = "" }) {
   }, [latex, displayMode]);
 
   if (renderedHtml === null) {
-    return <code className={`text-sm text-[#101B35] ${className}`}>{latex}</code>;
+    return <code className={`text-sm text-[#0C4A6E] ${className}`}>{latex}</code>;
   }
 
   const Tag = displayMode ? "div" : "span";

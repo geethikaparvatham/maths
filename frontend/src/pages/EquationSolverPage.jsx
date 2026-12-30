@@ -1,17 +1,13 @@
 import { motion } from "framer-motion";
 import {
-  Activity,
   AlertCircle,
   CheckCircle2,
   ClipboardList,
   FlaskConical,
-  GitBranch,
-  Layers,
   ListOrdered,
   LoaderCircle,
   RefreshCw,
   ShieldCheck,
-  Sigma,
 } from "lucide-react";
 import { useState } from "react";
 import { ArgandPlaneGraph } from "../components/ArgandPlaneGraph.jsx";
@@ -30,13 +26,6 @@ const WORKSPACE_TABS = [
   { id: "solution", label: "Solution", icon: ListOrdered },
   { id: "analysis", label: "Analysis", icon: ClipboardList },
   { id: "verify", label: "Roots & Verify", icon: ShieldCheck },
-];
-
-const METHOD_TABS = [
-  { id: "factorization", label: "Factorization", icon: GitBranch },
-  { id: "substitution", label: "Substitution", icon: Sigma },
-  { id: "symmetrical", label: "Symmetry", icon: Layers },
-  { id: "numerical", label: "Numerical", icon: Activity },
 ];
 
 /**
@@ -62,9 +51,7 @@ export function EquationSolverPage({
     verificationSource,
     graphData,
     graphAnalysisData,
-    selectedMethodTab,
     workflowPhase,
-    isSwitchingMethod,
     isVerifying,
     isLoadingGraph,
     validationState,
@@ -72,7 +59,6 @@ export function EquationSolverPage({
     verifyError,
     runFullWorkflow,
     clearAll,
-    switchMethod,
     verifyComputed,
     verifyCustom,
     refetchGraphDomain,
@@ -86,7 +72,7 @@ export function EquationSolverPage({
   const realRootsCount = allRoots.filter((r) => r.is_real).length;
   const complexRoots = allRoots.filter((r) => !r.is_real);
   const totalMultiplicity = allRoots.reduce((sum, r) => sum + (r.multiplicity || 1), 0);
-  const activeMethodData = solveData?.all_methods?.[selectedMethodTab] || null;
+  const activeMethodData = solveData?.selected_result || null;
   const reciprocalPairs = solveData?.reciprocal_pairs || [];
 
   const handleLoadExample = (example) => {
@@ -133,10 +119,10 @@ export function EquationSolverPage({
         <div
           role="status"
           aria-live="polite"
-          className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#C7D6F7] bg-[#EEF3FF] px-4 py-2.5 text-xs text-[#101B35]"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#BAE6FD] bg-[#F0F9FF] px-4 py-2.5 text-xs text-[#0C4A6E]"
         >
           <div className="flex items-center gap-2.5">
-            <LoaderCircle className="h-4 w-4 animate-spin text-[#2449C5]" aria-hidden="true" />
+            <LoaderCircle className="h-4 w-4 animate-spin text-[#0284C7]" aria-hidden="true" />
             <span className="font-semibold">
               {workflowPhase === "analyzing"
                 ? "Analyzing degree, coefficients, and reciprocal symmetry…"
@@ -147,18 +133,18 @@ export function EquationSolverPage({
             <span
               className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 ${
                 workflowPhase === "solving"
-                  ? "border-[#2449C5] bg-[#2449C5] text-white"
-                  : "border-[#C7D6F7] bg-white text-[#101B35]"
+                  ? "border-[#0284C7] bg-[#0284C7] text-white"
+                  : "border-[#BAE6FD] bg-white text-[#0C4A6E]"
               }`}
             >
               {workflowPhase === "solving" && <CheckCircle2 className="h-3 w-3" aria-hidden="true" />}
               1. Analyze
             </span>
-            <span className="text-[#93C5FD]">→</span>
+            <span className="text-[#7DD3FC]">→</span>
             <span
               className={`rounded-full border px-2.5 py-0.5 ${
                 workflowPhase === "solving"
-                  ? "border-[#C7D6F7] bg-white text-[#101B35]"
+                  ? "border-[#BAE6FD] bg-white text-[#0C4A6E]"
                   : "border-slate-200 bg-slate-100 text-slate-500"
               }`}
             >
@@ -169,11 +155,11 @@ export function EquationSolverPage({
       )}
 
       {apiError && (
-        <div role="alert" className="flex flex-wrap items-start justify-between gap-3 rounded-2xl border border-[#101B35]/35 bg-[#EEF3FF] px-4 py-3 text-xs text-[#101B35]">
+        <div role="alert" className="flex flex-wrap items-start justify-between gap-3 rounded-2xl border border-[#0C4A6E]/35 bg-[#F0F9FF] px-4 py-3 text-xs text-[#0C4A6E]">
           <div className="flex items-start gap-2.5">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#101B35]" aria-hidden="true" />
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#0C4A6E]" aria-hidden="true" />
             <div>
-              <p className="font-semibold text-[#101B35]">API Request Failed</p>
+              <p className="font-semibold text-[#0C4A6E]">API Request Failed</p>
               <p className="mt-0.5 text-slate-700">{apiError}</p>
             </div>
           </div>
@@ -192,14 +178,14 @@ export function EquationSolverPage({
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.2 }}
           aria-label="Final answer summary"
-          className="overflow-hidden rounded-2xl border border-[#C7D6F7] bg-white shadow-[0_2px_12px_rgba(23,59,112,0.06)]"
+          className="overflow-hidden rounded-2xl border border-[#BAE6FD] bg-white shadow-[0_2px_12px_rgba(23,59,112,0.06)]"
         >
-          <div className="h-1 w-full bg-[#101B35]" aria-hidden="true" />
+          <div className="h-1 w-full bg-[#0C4A6E]" aria-hidden="true" />
           <div className="space-y-4 p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-[11px] font-semibold uppercase tracking-wide text-[#101B35]">
+                  <span className="text-[11px] font-semibold uppercase tracking-wide text-[#0C4A6E]">
                     Final Answer
                   </span>
                   <Badge tone={analysisData?.symmetry?.is_reciprocal ? "navy" : analysisData?.symmetry?.is_anti_reciprocal ? "blue" : "slate"}>
@@ -223,18 +209,18 @@ export function EquationSolverPage({
                       key={idx}
                       className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs ${
                         root.is_real
-                          ? "border-[#C7D6F7] bg-[#EEF3FF] text-[#101B35]"
-                          : "border-[#D6E0FA] bg-white text-[#101B35]"
+                          ? "border-[#BAE6FD] bg-[#F0F9FF] text-[#0C4A6E]"
+                          : "border-[#BAE6FD] bg-white text-[#0C4A6E]"
                       }`}
                     >
-                      <span className="text-[10px] font-semibold text-[#2449C5]">x =</span>
+                      <span className="text-[10px] font-semibold text-[#0284C7]">x =</span>
                       {root.exact_latex ? (
                         <MathFormula latex={root.exact_latex} className="text-xs" />
                       ) : (
                         <span className="font-mono text-xs">{root.approx_text}</span>
                       )}
                       {root.multiplicity > 1 && (
-                        <span className="font-mono text-[10px] font-semibold text-[#101B35]">(×{root.multiplicity})</span>
+                        <span className="font-mono text-[10px] font-semibold text-[#0C4A6E]">(×{root.multiplicity})</span>
                       )}
                     </span>
                   ))}
@@ -303,44 +289,28 @@ export function EquationSolverPage({
                   ? activeMethodData.status_note
                   : "Enter an equation above and click SOLVE to generate step-by-step calculations."
               }
-              action={
-                isSwitchingMethod && (
-                  <Badge tone="primary">
-                    <LoaderCircle className="h-3 w-3 animate-spin" aria-hidden="true" />
-                    Updating…
-                  </Badge>
-                )
-              }
               padding="sm"
             >
-              <Tabs
-                tabs={METHOD_TABS}
-                activeTab={selectedMethodTab}
-                onChange={switchMethod}
-                variant="pills"
-                ariaLabel="Solving methods"
-              />
-
               {activeMethodData ? (
-                <div className="mt-4 space-y-3">
+                <div className="space-y-3">
                   {!activeMethodData.applicable && (
-                    <div className="rounded-lg border border-[#C7D6F7] bg-[#EEF3FF] px-3.5 py-2.5 text-xs text-[#101B35]">
+                    <div className="rounded-lg border border-[#BAE6FD] bg-[#F0F9FF] px-3.5 py-2.5 text-xs text-[#0C4A6E]">
                       {activeMethodData.status_note}
                     </div>
                   )}
 
-                  <ol className="relative space-y-2.5 before:absolute before:bottom-4 before:left-[18px] before:top-4 before:w-px before:bg-[#D6E0FA]">
+                  <ol className="relative space-y-2.5 before:absolute before:bottom-4 before:left-[18px] before:top-4 before:w-px before:bg-[#BAE6FD]">
                     {activeMethodData.steps.map((step) => (
                       <li
                         key={step.step_number}
                         className="relative rounded-lg border border-slate-200/85 bg-white px-3.5 py-3 shadow-[0_1px_1px_rgba(15,36,68,0.02)]"
                       >
                         <div className="flex items-start gap-3">
-                          <span className="relative z-10 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#101B35] font-mono text-[10px] font-semibold text-white ring-4 ring-white">
+                          <span className="relative z-10 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0C4A6E] font-mono text-[10px] font-semibold text-white ring-4 ring-white">
                             {step.step_number}
                           </span>
                           <div className="min-w-0 flex-1">
-                            <p className="text-xs font-semibold text-[#101B35]">{step.title}</p>
+                            <p className="text-xs font-semibold text-[#0C4A6E]">{step.title}</p>
                             {(step.property_used || step.operation) && (
                               <div className="mt-1 flex flex-wrap gap-1.5">
                                 {step.property_used && (
@@ -369,8 +339,8 @@ export function EquationSolverPage({
                   </ol>
 
                   {activeMethodData.reduced_equation_latex && (
-                    <div className="rounded-lg border border-[#C7D6F7] bg-[#EEF3FF] px-3.5 py-2.5">
-                      <p className="text-[11px] font-semibold uppercase tracking-wide text-[#101B35]">
+                    <div className="rounded-lg border border-[#BAE6FD] bg-[#F0F9FF] px-3.5 py-2.5">
+                      <p className="text-[11px] font-semibold uppercase tracking-wide text-[#0C4A6E]">
                         Reduced Equation (y = x + 1/x)
                       </p>
                       <div className="mt-1 overflow-x-auto text-slate-900">
@@ -553,7 +523,7 @@ export function EquationSolverPage({
                       value={customRootsInput}
                       onChange={(e) => setCustomRootsInput(e.target.value)}
                       placeholder="e.g. 2, 3  or  2 + sqrt(3), 1/2 - sqrt(3)*i/2"
-                      className="h-8 w-full rounded-md border border-slate-300 bg-white px-2.5 font-mono text-xs focus:border-[#2449C5] focus:outline-none"
+                      className="h-8 w-full rounded-md border border-slate-300 bg-white px-2.5 font-mono text-xs focus:border-[#0284C7] focus:outline-none"
                     />
                   </div>
                   <Button type="submit" variant="secondary" size="sm" disabled={(!analysisData && !normalizedResult) || isVerifying} className="h-8">
@@ -561,7 +531,7 @@ export function EquationSolverPage({
                   </Button>
                 </form>
 
-                {verifyError && <p role="alert" className="mb-3 text-xs font-medium text-[#101B35]">{verifyError}</p>}
+                {verifyError && <p role="alert" className="mb-3 text-xs font-medium text-[#0C4A6E]">{verifyError}</p>}
 
                 {verificationData ? (
                   <div className="space-y-3">
@@ -620,9 +590,9 @@ export function EquationSolverPage({
 
 function SummaryStat({ label, value, sub }) {
   return (
-    <div className="rounded-xl border border-[#D6E0FA] bg-[#EEF3FF]/60 px-3.5 py-2.5">
-      <dt className="text-[10px] font-semibold uppercase tracking-wide text-[#101B35]/75">{label}</dt>
-      <dd className="mt-0.5 truncate text-xs font-semibold text-[#101B35]" title={value}>{value}</dd>
+    <div className="rounded-xl border border-[#BAE6FD] bg-[#F0F9FF]/60 px-3.5 py-2.5">
+      <dt className="text-[10px] font-semibold uppercase tracking-wide text-[#0C4A6E]/75">{label}</dt>
+      <dd className="mt-0.5 truncate text-xs font-semibold text-[#0C4A6E]" title={value}>{value}</dd>
       {sub && <dd className="mt-0.5 truncate text-[10.5px] text-slate-600" title={sub}>{sub}</dd>}
     </div>
   );
@@ -630,9 +600,9 @@ function SummaryStat({ label, value, sub }) {
 
 function PropBox({ label, value }) {
   return (
-    <div className="rounded-lg border border-[#D6E0FA] bg-[#EEF3FF]/50 px-3 py-2">
-      <dt className="text-[10px] font-semibold uppercase tracking-wide text-[#101B35]/70">{label}</dt>
-      <dd className="mt-0.5 truncate font-mono text-xs font-semibold capitalize text-[#101B35]" title={value}>{value}</dd>
+    <div className="rounded-lg border border-[#BAE6FD] bg-[#F0F9FF]/50 px-3 py-2">
+      <dt className="text-[10px] font-semibold uppercase tracking-wide text-[#0C4A6E]/70">{label}</dt>
+      <dd className="mt-0.5 truncate font-mono text-xs font-semibold capitalize text-[#0C4A6E]" title={value}>{value}</dd>
     </div>
   );
 }

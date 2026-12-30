@@ -1,16 +1,16 @@
 const VARIANT_CLASSES = {
   primary:
-    "bg-[#2449C5] text-white border border-[#2449C5] shadow-[0_1px_2px_rgba(16,29,56,0.16)] hover:bg-[#1E3DA8] hover:border-[#1E3DA8] focus-visible:ring-[#3565E8]/35",
+    "bg-[#0284C7] text-white border border-[#0284C7] shadow-[0_1px_2px_rgba(12,74,110,0.16)] hover:bg-[#0369A1] hover:border-[#0369A1] focus-visible:ring-[#0EA5E9]/35",
   navy:
-    "bg-[#101B35] text-white border border-[#101B35] shadow-[0_1px_2px_rgba(16,29,56,0.2)] hover:bg-[#1B2F57] hover:border-[#1B2F57] focus-visible:ring-[#3565E8]/35",
+    "bg-[#0C4A6E] text-white border border-[#0C4A6E] shadow-[0_1px_2px_rgba(12,74,110,0.2)] hover:bg-[#164E63] hover:border-[#164E63] focus-visible:ring-[#0EA5E9]/35",
   secondary:
-    "bg-white text-[#172033] border border-[#E5E7EB] shadow-[0_1px_2px_rgba(16,29,56,0.03)] hover:bg-[#F8FAFC] hover:border-[#C7D6F7] hover:text-[#2449C5] focus-visible:ring-[#3565E8]/25",
+    "bg-white text-[#0C4A6E] border border-[#E2EDF5] shadow-[0_1px_2px_rgba(12,74,110,0.03)] hover:bg-[#F8FAFC] hover:border-[#BAE6FD] hover:text-[#0284C7] focus-visible:ring-[#0EA5E9]/25",
   subtle:
-    "bg-[#EEF3FF] text-[#2449C5] border border-[#D6E0FA] hover:bg-[#E1EAFF] hover:border-[#B8CBF5] hover:text-[#101B35] focus-visible:ring-[#3565E8]/25",
+    "bg-[#F0F9FF] text-[#0284C7] border border-[#BAE6FD] hover:bg-[#E0F2FE] hover:border-[#7DD3FC] hover:text-[#0C4A6E] focus-visible:ring-[#0EA5E9]/25",
   ghost:
-    "bg-transparent text-[#64748B] border border-transparent hover:bg-[#EEF3FF] hover:text-[#2449C5] focus-visible:ring-[#3565E8]/25",
+    "bg-transparent text-[#64748B] border border-transparent hover:bg-[#F0F9FF] hover:text-[#0284C7] focus-visible:ring-[#0EA5E9]/25",
   danger:
-    "bg-white text-[#101B35] border border-[#101B35]/35 hover:bg-[#EEF3FF] focus-visible:ring-[#101B35]/20",
+    "bg-white text-[#0C4A6E] border border-[#0C4A6E]/35 hover:bg-[#F0F9FF] focus-visible:ring-[#0C4A6E]/20",
 };
 
 const SIZE_CLASSES = {
@@ -20,7 +20,7 @@ const SIZE_CLASSES = {
 };
 
 /**
- * Reusable action button aligned to the #101B35 / #2449C5 / #3565E8 design system.
+ * Reusable action button aligned to the #0C4A6E / #0284C7 / #0EA5E9 design system.
  */
 export function Button({
   type = "button",

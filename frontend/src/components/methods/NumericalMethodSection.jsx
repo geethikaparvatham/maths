@@ -25,11 +25,11 @@ export function NumericalMethodSection({
     typeof inter.max_residual === "number" ? inter.max_residual : null;
 
   return (
-    <section className="overflow-hidden rounded-2xl border border-[#C7D6F7] bg-white shadow-[0_2px_12px_rgba(23,59,112,0.04)]">
-      <div className="h-1.5 w-full bg-[#3B82F6]" />
+    <section className="overflow-hidden rounded-2xl border border-[#BAE6FD] bg-white shadow-[0_2px_12px_rgba(23,59,112,0.04)]">
+      <div className="h-1.5 w-full bg-[#0EA5E9]" />
 
       {/* Header + Precision Telemetry Strip */}
-      <div className="border-b border-slate-100 bg-[#EEF3FF]/45 px-5 py-4 sm:px-6">
+      <div className="border-b border-slate-100 bg-[#F0F9FF]/45 px-5 py-4 sm:px-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
@@ -45,7 +45,7 @@ export function NumericalMethodSection({
                 </Badge>
               )}
             </div>
-            <h3 className="mt-2 text-lg font-bold tracking-tight text-[#101B35]">
+            <h3 className="mt-2 text-lg font-bold tracking-tight text-[#0C4A6E]">
               {config.name}
             </h3>
             <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-600">
@@ -65,35 +65,35 @@ export function NumericalMethodSection({
 
         {/* Equation + Telemetry Metrics Row */}
         <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-xl border border-[#D6E0FA] bg-white px-3.5 py-2.5">
+          <div className="rounded-xl border border-[#BAE6FD] bg-white px-3.5 py-2.5">
             <span className="text-[9.5px] font-semibold uppercase tracking-wider text-slate-500">
               Polynomial Equation
             </span>
-            <div className="mt-1 text-[#101B35]">
+            <div className="mt-1 text-[#0C4A6E]">
               <MathFormula latex={solve.analysis.latex} className="text-sm font-semibold" />
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#C7D6F7] bg-white px-3.5 py-2.5">
-            <span className="text-[9.5px] font-semibold uppercase tracking-wider text-[#2449C5]">
+          <div className="rounded-xl border border-[#BAE6FD] bg-white px-3.5 py-2.5">
+            <span className="text-[9.5px] font-semibold uppercase tracking-wider text-[#0284C7]">
               Primary Real Root
             </span>
-            <p className="mt-1 font-mono text-sm font-bold text-[#101B35] tabular-nums">
+            <p className="mt-1 font-mono text-sm font-bold text-[#0C4A6E] tabular-nums">
               {realRoot ? `x ≈ ${realRoot.approx_real.toFixed(6)}` : "None"}
             </p>
           </div>
 
-          <div className="rounded-xl border border-[#C7D6F7] bg-white px-3.5 py-2.5">
-            <span className="text-[9.5px] font-semibold uppercase tracking-wider text-[#2449C5]">
+          <div className="rounded-xl border border-[#BAE6FD] bg-white px-3.5 py-2.5">
+            <span className="text-[9.5px] font-semibold uppercase tracking-wider text-[#0284C7]">
               Max Residual |P(r)|
             </span>
-            <p className="mt-1 font-mono text-sm font-bold text-[#101B35] tabular-nums">
+            <p className="mt-1 font-mono text-sm font-bold text-[#0C4A6E] tabular-nums">
               {maxResidual !== null ? maxResidual.toExponential(2) : "—"}
             </p>
           </div>
 
-          <div className="rounded-xl border border-[#D6E0FA] bg-[#101B35] px-3.5 py-2.5 text-white">
-            <span className="text-[9.5px] font-semibold uppercase tracking-wider text-[#93C5FD]">
+          <div className="rounded-xl border border-[#BAE6FD] bg-[#0C4A6E] px-3.5 py-2.5 text-white">
+            <span className="text-[9.5px] font-semibold uppercase tracking-wider text-[#7DD3FC]">
               Numerical Engine
             </span>
             <p className="mt-1 truncate text-xs font-semibold text-white" title={inter.engine || ""}>
@@ -125,7 +125,7 @@ export function NumericalMethodSection({
             showSubstitution
           />
           <div>
-            <h4 className="mb-2.5 text-xs font-semibold uppercase tracking-wide text-[#101B35]">
+            <h4 className="mb-2.5 text-xs font-semibold uppercase tracking-wide text-[#0C4A6E]">
               Algorithmic Procedure ({methodDetail.steps.length} steps)
             </h4>
             <MethodStepList steps={methodDetail.steps} />

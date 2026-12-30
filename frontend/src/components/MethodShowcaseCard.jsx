@@ -13,10 +13,10 @@ import { Badge } from "./ui/Badge.jsx";
 import { Button } from "./ui/Button.jsx";
 
 const ACCENT_STYLES = {
-  primary: { bar: "bg-[#2449C5]", plate: "border-l-[#2449C5]" },
-  navy: { bar: "bg-[#101B35]", plate: "border-l-[#101B35]" },
-  royal: { bar: "bg-[#3565E8]", plate: "border-l-[#3565E8]" },
-  sky: { bar: "bg-[#3B82F6]", plate: "border-l-[#3B82F6]" },
+  primary: { bar: "bg-[#0284C7]", plate: "border-l-[#0284C7]" },
+  navy: { bar: "bg-[#0C4A6E]", plate: "border-l-[#0C4A6E]" },
+  royal: { bar: "bg-[#0EA5E9]", plate: "border-l-[#0EA5E9]" },
+  sky: { bar: "bg-[#0EA5E9]", plate: "border-l-[#0EA5E9]" },
 };
 
 /**
@@ -79,7 +79,7 @@ export function MethodShowcaseCard({
           : undefined
       }
       aria-label={onOpenMethod ? `Open ${config.name} workspace` : undefined}
-      className={`flex flex-col overflow-hidden rounded-2xl border border-[#D6E0FA] bg-white shadow-[0_2px_10px_rgba(23,59,112,0.035)] transition-all hover:border-[#93C5FD] hover:shadow-[0_6px_22px_rgba(23,59,112,0.08)] ${onOpenMethod ? "cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2449C5]/40" : ""}`}
+      className={`flex flex-col overflow-hidden rounded-2xl border border-[#BAE6FD] bg-white shadow-[0_2px_10px_rgba(23,59,112,0.035)] transition-all hover:border-[#7DD3FC] hover:shadow-[0_6px_22px_rgba(23,59,112,0.08)] ${onOpenMethod ? "cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7]/40" : ""}`}
     >
       <div className={`h-1 w-full ${style.bar}`} />
 
@@ -96,7 +96,7 @@ export function MethodShowcaseCard({
                 </Badge>
               )}
             </div>
-            <h3 className="mt-2 text-base font-semibold tracking-tight text-[#101B35]">
+            <h3 className="mt-2 text-base font-semibold tracking-tight text-[#0C4A6E]">
               {config.name}
             </h3>
           </div>
@@ -121,15 +121,15 @@ export function MethodShowcaseCard({
 
         {/* 3. Example equation */}
         <div className={`equation-plate mt-3 rounded-lg border-l-[3px] px-3.5 py-2.5 ${style.plate}`}>
-          <div className="flex items-center justify-between gap-2 text-[10px] font-semibold uppercase tracking-wide text-[#101B35]/70">
+          <div className="flex items-center justify-between gap-2 text-[10px] font-semibold uppercase tracking-wide text-[#0C4A6E]/70">
             <span>Example Equation</span>
             {solve && (
-              <span className="capitalize text-[#2449C5]">
+              <span className="capitalize text-[#0284C7]">
                 {solve.analysis.symmetry.classification.replace("_", "-")} · deg {solve.analysis.degree}
               </span>
             )}
           </div>
-          <div className="mt-1 overflow-x-auto text-[#101B35]">
+          <div className="mt-1 overflow-x-auto text-[#0C4A6E]">
             {solve ? (
               <MathFormula latex={solve.analysis.latex} className="text-sm" />
             ) : (
@@ -140,15 +140,15 @@ export function MethodShowcaseCard({
 
         {/* Content body: loading / error / real backend graph & method-specific output */}
         {isLoading ? (
-          <div className="mt-4 flex h-[250px] flex-col items-center justify-center gap-2 rounded-xl border border-[#D6E0FA] bg-[#F8FAFC] text-xs text-slate-500">
-            <LoaderCircle className="h-5 w-5 animate-spin text-[#2449C5]" aria-hidden="true" />
+          <div className="mt-4 flex h-[250px] flex-col items-center justify-center gap-2 rounded-xl border border-[#BAE6FD] bg-[#F8FAFC] text-xs text-slate-500">
+            <LoaderCircle className="h-5 w-5 animate-spin text-[#0284C7]" aria-hidden="true" />
             <span>Computing live solution &amp; graph from backend…</span>
           </div>
         ) : error ? (
-          <div className="mt-4 flex items-start gap-2 rounded-xl border border-[#101B35]/30 bg-[#EEF3FF] p-3.5 text-xs text-[#101B35]">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#101B35]" aria-hidden="true" />
+          <div className="mt-4 flex items-start gap-2 rounded-xl border border-[#0C4A6E]/30 bg-[#F0F9FF] p-3.5 text-xs text-[#0C4A6E]">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#0C4A6E]" aria-hidden="true" />
             <div>
-              <p className="font-semibold text-[#101B35]">Backend calculation unavailable</p>
+              <p className="font-semibold text-[#0C4A6E]">Backend calculation unavailable</p>
               <p className="mt-0.5 text-slate-700">{error}</p>
             </div>
           </div>
@@ -175,19 +175,19 @@ export function MethodShowcaseCard({
               <div className="space-y-2.5">
                 {/* Method-specific highlight artifact */}
                 {config.id === "factorization" && methodDetail?.factors?.length > 0 && (
-                  <div className="rounded-xl border border-[#C7D6F7] bg-[#EEF3FF]/65 p-3">
-                    <span className="block text-[10px] font-semibold uppercase tracking-wide text-[#101B35]">
+                  <div className="rounded-xl border border-[#BAE6FD] bg-[#F0F9FF]/65 p-3">
+                    <span className="block text-[10px] font-semibold uppercase tracking-wide text-[#0C4A6E]">
                       Individual Factors
                     </span>
                     <div className="mt-1.5 flex flex-wrap gap-1.5">
                       {methodDetail.factors.map((f, idx) => (
                         <span
                           key={idx}
-                          className="inline-flex items-center gap-1 rounded-md border border-[#C7D6F7] bg-white px-2.5 py-1 text-xs text-[#101B35]"
+                          className="inline-flex items-center gap-1 rounded-md border border-[#BAE6FD] bg-white px-2.5 py-1 text-xs text-[#0C4A6E]"
                         >
                           <MathFormula latex={f.factor_latex} className="text-[11.5px]" />
                           {f.multiplicity > 1 && (
-                            <span className="font-mono text-[10px] text-[#2449C5]">^{f.multiplicity}</span>
+                            <span className="font-mono text-[10px] text-[#0284C7]">^{f.multiplicity}</span>
                           )}
                         </span>
                       ))}
@@ -196,11 +196,11 @@ export function MethodShowcaseCard({
                 )}
 
                 {config.id === "substitution" && methodDetail?.reduced_equation_latex && (
-                  <div className="rounded-xl border border-[#C7D6F7] bg-[#EEF3FF]/65 p-3">
-                    <span className="block text-[10px] font-semibold uppercase tracking-wide text-[#101B35]">
+                  <div className="rounded-xl border border-[#BAE6FD] bg-[#F0F9FF]/65 p-3">
+                    <span className="block text-[10px] font-semibold uppercase tracking-wide text-[#0C4A6E]">
                       Reduced Equation (y = x + 1/x)
                     </span>
-                    <div className="mt-1 overflow-x-auto text-[#101B35]">
+                    <div className="mt-1 overflow-x-auto text-[#0C4A6E]">
                       <MathFormula
                         latex={
                           methodDetail.reduced_equation_latex.includes("=")
@@ -214,15 +214,15 @@ export function MethodShowcaseCard({
                 )}
 
                 {config.id === "symmetrical" && reciprocalPairs.length > 0 && (
-                  <div className="rounded-xl border border-[#C7D6F7] bg-[#EEF3FF]/65 p-3">
-                    <span className="block text-[10px] font-semibold uppercase tracking-wide text-[#101B35]">
+                  <div className="rounded-xl border border-[#BAE6FD] bg-[#F0F9FF]/65 p-3">
+                    <span className="block text-[10px] font-semibold uppercase tracking-wide text-[#0C4A6E]">
                       Reciprocal Root Pairs (r · 1/r = 1)
                     </span>
                     <div className="mt-1.5 flex flex-wrap gap-1.5">
                       {reciprocalPairs.map((pair, idx) => (
                         <span
                           key={idx}
-                          className="inline-flex items-center gap-1.5 rounded-md border border-[#C7D6F7] bg-white px-2.5 py-1 font-mono text-[11px] font-semibold text-[#101B35]"
+                          className="inline-flex items-center gap-1.5 rounded-md border border-[#BAE6FD] bg-white px-2.5 py-1 font-mono text-[11px] font-semibold text-[#0C4A6E]"
                         >
                           {pair.root_2 ? `${pair.root_1} ↔ ${pair.root_2}` : pair.root_1}
                         </span>
@@ -232,18 +232,18 @@ export function MethodShowcaseCard({
                 )}
 
                 {config.id === "numerical" && maxResidual !== null && (
-                  <div className="rounded-xl border border-[#C7D6F7] bg-[#EEF3FF]/65 p-3">
-                    <span className="block text-[10px] font-semibold uppercase tracking-wide text-[#101B35]">
+                  <div className="rounded-xl border border-[#BAE6FD] bg-[#F0F9FF]/65 p-3">
+                    <span className="block text-[10px] font-semibold uppercase tracking-wide text-[#0C4A6E]">
                       Numerical Accuracy &amp; Residual Check
                     </span>
-                    <div className="mt-1 flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-[#101B35] tabular-nums">
+                    <div className="mt-1 flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-[#0C4A6E] tabular-nums">
                       <span>
                         Max residual:{" "}
-                        <strong className="font-mono text-[#101B35]">
+                        <strong className="font-mono text-[#0C4A6E]">
                           |P(r)| ≤ {maxResidual.toExponential(2)}
                         </strong>
                       </span>
-                      <span className="font-mono text-[10.5px] text-[#2449C5]">
+                      <span className="font-mono text-[10.5px] text-[#0284C7]">
                         Companion + nroots + brentq
                       </span>
                     </div>
@@ -254,7 +254,7 @@ export function MethodShowcaseCard({
                 <div className="rounded-xl border border-slate-200/85 bg-[#F8FAFC] p-3">
                   <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-wide text-slate-500">
                     <span>Computed Roots</span>
-                    <span className="text-[#101B35]">
+                    <span className="text-[#0C4A6E]">
                       {realRoots.length} real · {complexCount} complex
                     </span>
                   </div>
@@ -264,8 +264,8 @@ export function MethodShowcaseCard({
                         key={idx}
                         className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] tabular-nums ${
                           root.is_real
-                            ? "border-[#C7D6F7] bg-white text-[#101B35]"
-                            : "border-[#D6E0FA] bg-[#EEF3FF] text-[#101B35]"
+                            ? "border-[#BAE6FD] bg-white text-[#0C4A6E]"
+                            : "border-[#BAE6FD] bg-[#F0F9FF] text-[#0C4A6E]"
                         }`}
                       >
                         <span className="font-mono text-[10.5px]">
@@ -276,7 +276,7 @@ export function MethodShowcaseCard({
                             : root.approx_text}
                         </span>
                         {root.multiplicity > 1 && (
-                          <span className="font-mono text-[10px] font-semibold text-[#2449C5]">
+                          <span className="font-mono text-[10px] font-semibold text-[#0284C7]">
                             ×{root.multiplicity}
                           </span>
                         )}
@@ -293,7 +293,7 @@ export function MethodShowcaseCard({
                     </span>
                     <ul className="mt-1 space-y-1">
                       <li>
-                        • <strong className="text-[#101B35]">Symmetry:</strong>{" "}
+                        • <strong className="text-[#0C4A6E]">Symmetry:</strong>{" "}
                         {ga.symmetry === "even"
                           ? "Even (symmetric about y-axis)"
                           : ga.symmetry === "odd"
@@ -301,7 +301,7 @@ export function MethodShowcaseCard({
                             : "No even/odd symmetry"}
                       </li>
                       <li>
-                        • <strong className="text-[#101B35]">Extrema:</strong>{" "}
+                        • <strong className="text-[#0C4A6E]">Extrema:</strong>{" "}
                         {ga.turning_points.length > 0
                           ? ga.turning_points
                               .map((tp) => `${tp.label} (${tp.x.toFixed(2)}, ${tp.y.toFixed(2)})`)
@@ -315,7 +315,7 @@ export function MethodShowcaseCard({
 
               {/* 4. Step-by-step live derivation */}
               {methodDetail?.steps?.length > 0 && (
-                <div className="rounded-xl border border-[#D6E0FA] bg-[#F8FAFC]">
+                <div className="rounded-xl border border-[#BAE6FD] bg-[#F8FAFC]">
                   <button
                     type="button"
                     aria-expanded={showSteps}
@@ -323,29 +323,29 @@ export function MethodShowcaseCard({
                       e.stopPropagation();
                       setShowSteps((v) => !v);
                     }}
-                    className="flex w-full items-center justify-between px-3.5 py-2 text-xs font-semibold text-[#101B35] transition-colors hover:bg-[#EEF3FF]"
+                    className="flex w-full items-center justify-between px-3.5 py-2 text-xs font-semibold text-[#0C4A6E] transition-colors hover:bg-[#F0F9FF]"
                   >
                     <span>Step-by-Step Solution ({methodDetail.steps.length} steps)</span>
                     {showSteps ? (
-                      <ChevronUp className="h-4 w-4 text-[#2449C5]" aria-hidden="true" />
+                      <ChevronUp className="h-4 w-4 text-[#0284C7]" aria-hidden="true" />
                     ) : (
-                      <ChevronDown className="h-4 w-4 text-[#2449C5]" aria-hidden="true" />
+                      <ChevronDown className="h-4 w-4 text-[#0284C7]" aria-hidden="true" />
                     )}
                   </button>
 
                   {showSteps && (
-                    <ol className="space-y-2 border-t border-[#D6E0FA] p-3">
+                    <ol className="space-y-2 border-t border-[#BAE6FD] p-3">
                       {methodDetail.steps.map((step) => (
                         <li key={step.step_number} className="rounded-lg border border-slate-200/80 bg-white px-3 py-2 text-[11px]">
                           <div className="flex items-start gap-2">
-                            <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#101B35] font-mono text-[9.5px] font-semibold text-white">
+                            <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#0C4A6E] font-mono text-[9.5px] font-semibold text-white">
                               {step.step_number}
                             </span>
                             <div className="min-w-0 flex-1">
-                              <p className="font-semibold text-[#101B35]">{step.title}</p>
+                              <p className="font-semibold text-[#0C4A6E]">{step.title}</p>
                               <p className="mt-0.5 text-slate-600">{step.explanation}</p>
                               {step.latex && (
-                                <div className="mt-1.5 overflow-x-auto rounded border border-[#D6E0FA] bg-[#EEF3FF]/60 px-2 py-1 text-[#101B35]">
+                                <div className="mt-1.5 overflow-x-auto rounded border border-[#BAE6FD] bg-[#F0F9FF]/60 px-2 py-1 text-[#0C4A6E]">
                                   <MathFormula latex={step.latex} className="text-[11px]" />
                                 </div>
                               )}
@@ -365,7 +365,7 @@ export function MethodShowcaseCard({
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[10.5px]">
             <span className="text-slate-500">Best for: {config.bestFor}</span>
             {onOpenMethod && (
-              <span className="font-semibold text-[#2449C5]">
+              <span className="font-semibold text-[#0284C7]">
                 Open full workspace →
               </span>
             )}

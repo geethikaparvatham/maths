@@ -25,15 +25,15 @@ export function InputField({
       )}
       <FieldTag
         id={id}
-        className={`w-full rounded-lg border bg-white px-3 py-2 text-sm text-[#101B35] placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 ${
+        className={`w-full rounded-lg border bg-white px-3 py-2 text-sm text-[#0C4A6E] placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 ${
           error
-            ? "border-[#101B35] focus:border-[#101B35] focus:ring-[#101B35]/20"
-            : "border-slate-300 focus:border-[#2449C5] focus:ring-[#2449C5]/20"
+            ? "border-[#0C4A6E] focus:border-[#0C4A6E] focus:ring-[#0C4A6E]/20"
+            : "border-slate-300 focus:border-[#0284C7] focus:ring-[#0284C7]/20"
         } ${inputClassName}`}
         {...props}
       />
       {error ? (
-        <p className="mt-1 text-xs font-medium text-[#101B35]">{error}</p>
+        <p className="mt-1 text-xs font-medium text-[#0C4A6E]">{error}</p>
       ) : hint ? (
         <p className="mt-1 text-xs text-slate-500">{hint}</p>
       ) : null}

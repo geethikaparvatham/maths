@@ -14,9 +14,9 @@ export function MethodVerificationTable({
   const items = verification?.items || [];
 
   return (
-    <div className="overflow-hidden rounded-xl border border-[#D6E0FA] bg-white">
+    <div className="overflow-hidden rounded-xl border border-[#BAE6FD] bg-white">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 bg-[#F8FAFC] px-3.5 py-2">
-        <span className="text-[11px] font-semibold uppercase tracking-wide text-[#101B35]">
+        <span className="text-[11px] font-semibold uppercase tracking-wide text-[#0C4A6E]">
           Roots &amp; Verification
         </span>
         {verification && (
@@ -42,17 +42,17 @@ export function MethodVerificationTable({
             {roots.map((root, idx) => {
               const vItem = items[idx];
               return (
-                <tr key={idx} className="hover:bg-[#EEF3FF]/45">
-                  <td className="px-3.5 py-2 text-[#101B35]">
+                <tr key={idx} className="hover:bg-[#F0F9FF]/45">
+                  <td className="px-3.5 py-2 text-[#0C4A6E]">
                     {root.exact_latex ? (
                       <MathFormula latex={root.exact_latex} className="text-xs" />
                     ) : (
-                      <span className="font-mono text-[11px] text-[#101B35]">
+                      <span className="font-mono text-[11px] text-[#0C4A6E]">
                         {root.approx_text}
                       </span>
                     )}
                     {root.multiplicity > 1 && (
-                      <span className="ml-1 font-mono text-[10px] text-[#2449C5]">
+                      <span className="ml-1 font-mono text-[10px] text-[#0284C7]">
                         (×{root.multiplicity})
                       </span>
                     )}

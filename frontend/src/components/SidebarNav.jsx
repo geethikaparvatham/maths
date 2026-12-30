@@ -44,7 +44,7 @@ const SIDEBAR_GROUPS = [
 
 /**
  * Clean white fixed left sidebar inspired by EquationLab, powered by React Router NavLink.
- * Uses #2449C5 royal blue active pill, subtle hover states, and responsive collapse/drawer.
+ * Uses #0284C7 royal blue active pill, subtle hover states, and responsive collapse/drawer.
  */
 export function SidebarNav({
   collapsed,
@@ -56,10 +56,10 @@ export function SidebarNav({
     const isRail = !isMobile && collapsed;
 
     return (
-      <div className="flex h-full flex-col bg-white text-[#172033]">
+      <div className="flex h-full flex-col bg-white text-[#0C4A6E]">
         {/* Brand header */}
         <div
-          className={`flex h-16 shrink-0 items-center border-b border-[#E5E7EB] ${
+          className={`flex h-16 shrink-0 items-center border-b border-[#E2EDF5] ${
             isRail ? "justify-center px-2" : "justify-between px-4"
           }`}
         >
@@ -71,7 +71,7 @@ export function SidebarNav({
               type="button"
               onClick={onCloseMobile}
               aria-label="Close navigation menu"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#64748B] hover:bg-[#EEF3FF] hover:text-[#2449C5]"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#64748B] hover:bg-[#F0F9FF] hover:text-[#0284C7]"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -97,12 +97,12 @@ export function SidebarNav({
                     onClick={onCloseMobile}
                     title={isRail ? item.label : undefined}
                     className={({ isActive }) =>
-                      `group flex w-full items-center rounded-[10px] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3565E8]/35 ${
+                      `group flex w-full items-center rounded-[10px] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0EA5E9]/35 ${
                         isRail ? "justify-center px-2 py-2.5" : "gap-2.5 px-3 py-2"
                       } ${
                         isActive
-                          ? "bg-gradient-to-r from-[#101B35] to-[#2449C5] text-white shadow-[0_3px_10px_rgba(36,73,197,0.24)]"
-                          : "text-[#475569] hover:bg-[#EEF3FF] hover:text-[#101B35]"
+                          ? "bg-gradient-to-r from-[#0C4A6E] to-[#0284C7] text-white shadow-[0_3px_10px_rgba(2,132,199,0.24)]"
+                          : "text-[#475569] hover:bg-[#F0F9FF] hover:text-[#0C4A6E]"
                       }`
                     }
                   >
@@ -112,7 +112,7 @@ export function SidebarNav({
                           className={`h-[17px] w-[17px] shrink-0 ${
                             isActive
                               ? "text-white"
-                              : "text-[#3565E8] group-hover:text-[#2449C5]"
+                              : "text-[#0EA5E9] group-hover:text-[#0284C7]"
                           }`}
                           aria-hidden="true"
                         />
@@ -132,13 +132,13 @@ export function SidebarNav({
 
         {/* Minimal desktop collapse button */}
         {!isMobile && (
-          <div className="flex justify-end border-t border-[#E5E7EB] p-3">
+          <div className="flex justify-end border-t border-[#E2EDF5] p-3">
             <button
               type="button"
               onClick={onToggleCollapse}
               title={isRail ? "Expand sidebar" : "Collapse sidebar"}
               aria-label={isRail ? "Expand sidebar" : "Collapse sidebar"}
-              className={`inline-flex h-9 items-center justify-center rounded-[10px] border border-[#E5E7EB] bg-[#F8FAFC] text-[#172033] transition-colors hover:border-[#C7D6F7] hover:bg-[#EEF3FF] hover:text-[#2449C5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3565E8]/30 ${
+              className={`inline-flex h-9 items-center justify-center rounded-[10px] border border-[#E2EDF5] bg-[#F8FAFC] text-[#0C4A6E] transition-colors hover:border-[#BAE6FD] hover:bg-[#F0F9FF] hover:text-[#0284C7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0EA5E9]/30 ${
                 isRail ? "w-full" : "w-9"
               }`}
             >
@@ -157,7 +157,7 @@ export function SidebarNav({
   return (
     <>
       <aside
-        className={`hidden shrink-0 border-r border-[#E5E7EB] bg-white lg:sticky lg:top-0 lg:block lg:h-screen transition-[width] duration-200 ${
+        className={`hidden shrink-0 border-r border-[#E2EDF5] bg-white lg:sticky lg:top-0 lg:block lg:h-screen transition-[width] duration-200 ${
           collapsed ? "w-[72px]" : "w-[250px]"
         }`}
       >
@@ -172,11 +172,11 @@ export function SidebarNav({
           aria-label="Navigation drawer"
         >
           <div
-            className="fixed inset-0 bg-[#101B35]/40 backdrop-blur-[1px]"
+            className="fixed inset-0 bg-[#0C4A6E]/40 backdrop-blur-[1px]"
             onClick={onCloseMobile}
             aria-hidden="true"
           />
-          <aside className="relative z-10 h-full w-[268px] max-w-[85vw] border-r border-[#E5E7EB] bg-white shadow-xl">
+          <aside className="relative z-10 h-full w-[268px] max-w-[85vw] border-r border-[#E2EDF5] bg-white shadow-xl">
             {navContent(true)}
           </aside>
         </div>

@@ -136,8 +136,8 @@ export function InteractiveGraph({
         type: "scatter",
         text: simpleExact.map((m) => m.exactText || m.label),
         textposition: "top center",
-        textfont: { size: 10, color: "#101B35" },
-        marker: { size: 10, color: "#2449C5", symbol: "circle", line: { color: "#fff", width: 2 } },
+        textfont: { size: 10, color: "#0C4A6E" },
+        marker: { size: 10, color: "#0284C7", symbol: "circle", line: { color: "#fff", width: 2 } },
         hovertemplate: simpleExact.map((m) => toRootHover(m, "Exact Real Root")),
       },
       {
@@ -148,8 +148,8 @@ export function InteractiveGraph({
         type: "scatter",
         text: repeatedExact.map((m) => `${m.exactText || m.label} (×${m.multiplicity})`),
         textposition: "top center",
-        textfont: { size: 10, color: "#101B35" },
-        marker: { size: 11, color: "#101B35", symbol: "diamond", line: { color: "#fff", width: 2 } },
+        textfont: { size: 10, color: "#0C4A6E" },
+        marker: { size: 11, color: "#0C4A6E", symbol: "diamond", line: { color: "#fff", width: 2 } },
         hovertemplate: repeatedExact.map((m) => toRootHover(m, "Repeated Real Root")),
       },
       {
@@ -160,8 +160,8 @@ export function InteractiveGraph({
         type: "scatter",
         text: numericOnly.map((m) => `≈ ${m.x.toFixed(3)}`),
         textposition: "bottom center",
-        textfont: { size: 10, color: "#3565E8" },
-        marker: { size: 10, color: "#EEF3FF", symbol: "circle", line: { color: "#3B82F6", width: 2.2 } },
+        textfont: { size: 10, color: "#0EA5E9" },
+        marker: { size: 10, color: "#F0F9FF", symbol: "circle", line: { color: "#0EA5E9", width: 2.2 } },
         hovertemplate: numericOnly.map((m) => toRootHover(m, "Numerical Real Root")),
       },
       {
@@ -170,7 +170,7 @@ export function InteractiveGraph({
         y: localMax.map((tp) => tp.y),
         mode: "markers",
         type: "scatter",
-        marker: { size: 10, color: "#1E40AF", symbol: "triangle-up", line: { color: "#fff", width: 1.6 } },
+        marker: { size: 10, color: "#0369A1", symbol: "triangle-up", line: { color: "#fff", width: 1.6 } },
         hovertemplate: localMax.map(toTPHover),
       },
       {
@@ -179,7 +179,7 @@ export function InteractiveGraph({
         y: localMin.map((tp) => tp.y),
         mode: "markers",
         type: "scatter",
-        marker: { size: 10, color: "#60A5FA", symbol: "triangle-down", line: { color: "#101B35", width: 1.1 } },
+        marker: { size: 10, color: "#38BDF8", symbol: "triangle-down", line: { color: "#0C4A6E", width: 1.1 } },
         hovertemplate: localMin.map(toTPHover),
       },
       {
@@ -188,7 +188,7 @@ export function InteractiveGraph({
         y: statInf.map((tp) => tp.y),
         mode: "markers",
         type: "scatter",
-        marker: { size: 9, color: "#93C5FD", symbol: "square", line: { color: "#101B35", width: 1.3 } },
+        marker: { size: 9, color: "#7DD3FC", symbol: "square", line: { color: "#0C4A6E", width: 1.3 } },
         hovertemplate: statInf.map(toTPHover),
       },
     ];
@@ -303,7 +303,7 @@ export function InteractiveGraph({
             y: [],
             mode: "lines",
             type: "scatter",
-            line: { color: "#101B35", width: 2.35 },
+            line: { color: "#0C4A6E", width: 2.35 },
             hovertemplate: "x = %{x:.4f}<br>P(x) = %{y:.4f}<extra>y = P(x)</extra>",
           },
           ...buildFeatureTraces([], [], null, true, true),
@@ -512,7 +512,7 @@ export function InteractiveGraph({
             </span>
           )}
           <div className="h-1.5 w-16 overflow-hidden rounded-full bg-slate-200">
-            <div className="h-full rounded-full bg-[#2449C5] transition-[width] duration-75" style={{ width: `${Math.round(progress * 100)}%` }} />
+            <div className="h-full rounded-full bg-[#0284C7] transition-[width] duration-75" style={{ width: `${Math.round(progress * 100)}%` }} />
           </div>
         </div>
       </div>
@@ -529,7 +529,7 @@ export function InteractiveGraph({
             aria-pressed={dragMode === "zoom"}
             onClick={() => setDragMode((m) => (m === "pan" ? "zoom" : "pan"))}
             className={`inline-flex h-7 items-center gap-1 rounded-md border px-2 text-[11px] font-medium transition-colors ${
-              dragMode === "pan" ? "border-slate-300 bg-slate-100 text-[#101B35]" : "border-[#93C5FD] bg-[#EEF3FF] text-[#101B35]"
+              dragMode === "pan" ? "border-slate-300 bg-slate-100 text-[#0C4A6E]" : "border-[#7DD3FC] bg-[#F0F9FF] text-[#0C4A6E]"
             }`}
           >
             <Hand className="h-3 w-3" aria-hidden="true" />
@@ -543,7 +543,7 @@ export function InteractiveGraph({
             onClick={() => handleZoom(0.65)}
             title="Zoom in"
             aria-label="Zoom in"
-            className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-slate-300/90 bg-white text-[#101B35] shadow-[0_1px_1px_rgba(15,36,68,0.03)] transition-colors hover:border-[#C7D6F7] hover:bg-[#EEF3FF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2449C5]/30"
+            className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-slate-300/90 bg-white text-[#0C4A6E] shadow-[0_1px_1px_rgba(15,36,68,0.03)] transition-colors hover:border-[#BAE6FD] hover:bg-[#F0F9FF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7]/30"
           >
             <ZoomIn className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
@@ -552,7 +552,7 @@ export function InteractiveGraph({
             onClick={() => handleZoom(1.45)}
             title="Zoom out"
             aria-label="Zoom out"
-            className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-slate-300/90 bg-white text-[#101B35] shadow-[0_1px_1px_rgba(15,36,68,0.03)] transition-colors hover:border-[#C7D6F7] hover:bg-[#EEF3FF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2449C5]/30"
+            className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-slate-300/90 bg-white text-[#0C4A6E] shadow-[0_1px_1px_rgba(15,36,68,0.03)] transition-colors hover:border-[#BAE6FD] hover:bg-[#F0F9FF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7]/30"
           >
             <ZoomOut className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
@@ -568,11 +568,11 @@ export function InteractiveGraph({
         <span className="font-medium text-slate-500">Domain:</span>
         <label className="inline-flex items-center gap-1">
           <span>x min</span>
-          <input type="number" step="any" value={domainMinInput} onChange={(e) => setDomainMinInput(e.target.value)} className="h-7 w-16 rounded-md border border-slate-300 bg-white px-2 font-mono text-xs text-[#101B35] focus:border-[#2449C5] focus:outline-none" />
+          <input type="number" step="any" value={domainMinInput} onChange={(e) => setDomainMinInput(e.target.value)} className="h-7 w-16 rounded-md border border-slate-300 bg-white px-2 font-mono text-xs text-[#0C4A6E] focus:border-[#0284C7] focus:outline-none" />
         </label>
         <label className="inline-flex items-center gap-1">
           <span>x max</span>
-          <input type="number" step="any" value={domainMaxInput} onChange={(e) => setDomainMaxInput(e.target.value)} className="h-7 w-16 rounded-md border border-slate-300 bg-white px-2 font-mono text-xs text-[#101B35] focus:border-[#2449C5] focus:outline-none" />
+          <input type="number" step="any" value={domainMaxInput} onChange={(e) => setDomainMaxInput(e.target.value)} className="h-7 w-16 rounded-md border border-slate-300 bg-white px-2 font-mono text-xs text-[#0C4A6E] focus:border-[#0284C7] focus:outline-none" />
         </label>
         <Button type="submit" variant="secondary" size="sm" className="h-7 px-2.5 text-[11px]" disabled={isLoadingGraph}>
           Apply
@@ -582,7 +582,7 @@ export function InteractiveGraph({
             Auto-Scale
           </Button>
         )}
-        {domainError && <span className="text-[11px] font-medium text-[#101B35]">{domainError}</span>}
+        {domainError && <span className="text-[11px] font-medium text-[#0C4A6E]">{domainError}</span>}
       </form>
 
       {/* Canvas */}
@@ -590,12 +590,12 @@ export function InteractiveGraph({
         <div ref={plotRef} className={`${tall ? "h-[430px]" : "h-[330px]"} w-full`} />
         {(!plotlyReady || isLoadingGraph) && !plotlyError && (
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center gap-2 bg-white/80 text-xs text-slate-500">
-            <LoaderCircle className="h-4 w-4 animate-spin text-[#2449C5]" aria-hidden="true" />
+            <LoaderCircle className="h-4 w-4 animate-spin text-[#0284C7]" aria-hidden="true" />
             <span>{isLoadingGraph ? "Updating graph from backend…" : "Loading Plotly.js…"}</span>
           </div>
         )}
         {plotlyError && (
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-white px-6 text-center text-xs text-[#101B35]">
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-white px-6 text-center text-xs text-[#0C4A6E]">
             Failed to load Plotly.js.
           </div>
         )}
@@ -612,22 +612,22 @@ export function InteractiveGraph({
       {/* Compact legend & live cursor */}
       <div className="space-y-2 border-t border-slate-100 bg-[#F8FAFC] px-4 py-3 text-xs">
         <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[11px] text-slate-600">
-          <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-[#2449C5]" />Exact root</span>
-          <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rotate-45 bg-[#101B35]" />Repeated root</span>
-          <span className="inline-flex items-center gap-1.5"><span className="h-0 w-0 border-x-[5px] border-b-[9px] border-x-transparent border-b-[#1E40AF]" />Local max</span>
-          <span className="inline-flex items-center gap-1.5"><span className="h-0 w-0 border-x-[5px] border-t-[9px] border-x-transparent border-t-[#60A5FA]" />Local min</span>
-          <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full border-2 border-[#3B82F6] bg-[#EEF3FF]" />Approx.</span>
+          <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-[#0284C7]" />Exact root</span>
+          <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rotate-45 bg-[#0C4A6E]" />Repeated root</span>
+          <span className="inline-flex items-center gap-1.5"><span className="h-0 w-0 border-x-[5px] border-b-[9px] border-x-transparent border-b-[#0369A1]" />Local max</span>
+          <span className="inline-flex items-center gap-1.5"><span className="h-0 w-0 border-x-[5px] border-t-[9px] border-x-transparent border-t-[#38BDF8]" />Local min</span>
+          <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full border-2 border-[#0EA5E9] bg-[#F0F9FF]" />Approx.</span>
         </div>
 
         {hasData && graphData.notes?.length > 0 && (
           <p className="text-[11px] text-slate-500">{graphData.notes.join(" ")}</p>
         )}
 
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-[#D6E0FA] bg-white px-3 py-1.5 font-mono text-[11px] text-slate-700 tabular-nums">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-[#BAE6FD] bg-white px-3 py-1.5 font-mono text-[11px] text-slate-700 tabular-nums">
           <span>
-            Cursor: <strong className="text-[#101B35]">x = {cursorCoords.x !== null ? cursorCoords.x.toFixed(3) : "—"}</strong>
+            Cursor: <strong className="text-[#0C4A6E]">x = {cursorCoords.x !== null ? cursorCoords.x.toFixed(3) : "—"}</strong>
             <span className="mx-2 text-slate-300">|</span>
-            <strong className="text-[#2449C5]">P(x) = {cursorCoords.y !== null ? cursorCoords.y.toFixed(3) : "—"}</strong>
+            <strong className="text-[#0284C7]">P(x) = {cursorCoords.y !== null ? cursorCoords.y.toFixed(3) : "—"}</strong>
           </span>
           <span className="font-sans text-[10px] text-slate-400">Scroll to zoom · Hover curve &amp; markers</span>
         </div>
@@ -644,8 +644,8 @@ function ToggleBtn({ active, onClick, icon: Icon, label }) {
       onClick={onClick}
       className={`inline-flex h-7 items-center gap-1 rounded-md border px-2 text-[11px] font-medium transition-colors ${
         active
-          ? "border-[#C7D6F7] bg-[#EEF3FF] text-[#101B35]"
-          : "border-slate-200 bg-white text-slate-600 hover:bg-[#EEF3FF]"
+          ? "border-[#BAE6FD] bg-[#F0F9FF] text-[#0C4A6E]"
+          : "border-slate-200 bg-white text-slate-600 hover:bg-[#F0F9FF]"
       }`}
     >
       <Icon className="h-3 w-3" aria-hidden="true" />
@@ -659,42 +659,42 @@ function buildBaseLayout({ xRange, yRange, showGrid, showAxisLabels, dragMode })
     margin: { t: 20, r: 18, b: 42, l: 50 },
     paper_bgcolor: "#ffffff",
     plot_bgcolor: "#ffffff",
-    font: { family: "Inter, ui-sans-serif, system-ui, sans-serif", color: "#334155" },
+    font: { family: "Inter, ui-sans-serif, system-ui, sans-serif", color: "#164E63" },
     dragmode: dragMode,
     showlegend: false,
     hoverlabel: {
-      bgcolor: "#101B35",
-      bordercolor: "#101B35",
-      font: { family: "JetBrains Mono, ui-monospace, monospace", size: 11, color: "#EEF3FF" },
+      bgcolor: "#0C4A6E",
+      bordercolor: "#0C4A6E",
+      font: { family: "JetBrains Mono, ui-monospace, monospace", size: 11, color: "#F0F9FF" },
     },
     xaxis: {
       title: { text: showAxisLabels ? "x" : "", font: { size: 12, color: "#475569" } },
       range: xRange,
       showgrid: showGrid,
-      gridcolor: "#EEF3FF",
+      gridcolor: "#F0F9FF",
       zeroline: true,
-      zerolinecolor: "#101B35",
+      zerolinecolor: "#0C4A6E",
       zerolinewidth: 1.35,
       tickfont: { size: 10.5, color: "#64748b" },
       showspikes: true,
       spikemode: "across",
       spikethickness: 1,
-      spikecolor: "#93C5FD",
+      spikecolor: "#7DD3FC",
       spikedash: "dot",
     },
     yaxis: {
       title: { text: showAxisLabels ? "P(x)" : "", font: { size: 12, color: "#475569" } },
       range: yRange,
       showgrid: showGrid,
-      gridcolor: "#EEF3FF",
+      gridcolor: "#F0F9FF",
       zeroline: true,
-      zerolinecolor: "#101B35",
+      zerolinecolor: "#0C4A6E",
       zerolinewidth: 1.35,
       tickfont: { size: 10.5, color: "#64748b" },
       showspikes: true,
       spikemode: "across",
       spikethickness: 1,
-      spikecolor: "#93C5FD",
+      spikecolor: "#7DD3FC",
       spikedash: "dot",
     },
     hovermode: "closest",

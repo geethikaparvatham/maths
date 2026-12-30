@@ -391,6 +391,26 @@ export function App() {
     refetchGraphDomain,
   };
 
+  const clearMethodById = useCallback((methodId) => {
+    if (showcaseControllersRef.current[methodId]) {
+      showcaseControllersRef.current[methodId].abort();
+      delete showcaseControllersRef.current[methodId];
+    }
+    setShowcaseLoadingMap((prev) => ({ ...prev, [methodId]: false }));
+    setShowcaseData((prev) => {
+      if (!prev[methodId]) return prev;
+      const copy = { ...prev };
+      delete copy[methodId];
+      return copy;
+    });
+    setShowcaseErrors((prev) => {
+      if (!prev[methodId]) return prev;
+      const copy = { ...prev };
+      delete copy[methodId];
+      return copy;
+    });
+  }, []);
+
   const showcaseState = {
     data: showcaseData,
     isLoading: isLoadingShowcase,
@@ -400,59 +420,63 @@ export function App() {
     retryMethod: (methodId) => loadMethodById(methodId, true),
     ensureMethod: (methodId) => loadMethodById(methodId, false),
     solveMethodEquation: (methodId, customEq) => loadMethodById(methodId, true, customEq),
+    clearMethod: clearMethodById,
   };
 
   return (
     <MotionConfig reducedMotion="user">
-      <MainLayout apiStatus={health.status} onRefreshApi={health.refresh}>
-        <div key={location.pathname} className="animate-panel-in">
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route
-              path="/solver"
-              element={
-                <EquationSolverPage
-                  equation={equation}
-                  onEquationChange={setEquation}
-                  selectedExampleId={selectedExampleId}
-                  onSelectExampleId={setSelectedExampleId}
-                  solverState={solverState}
-                  apiStatus={health.status}
-                  onRefreshApi={health.refresh}
-                />
-              }
-            />
-            <Route path="/methods" element={<Navigate to="/methods/factorization" replace />} />
-            <Route
-              path="/methods/:methodId"
-              element={
-                <MethodRouteWrapper
-                  showcaseState={showcaseState}
-                  onTryInSolver={handleTryMethodInSolver}
-                  apiStatus={health.status}
-                  onRefreshApi={health.refresh}
-                />
-              }
-            />
-            <Route
-              path="/graphs"
-              element={
-                <GraphAnalysisPage
-                  equation={equation}
-                  onEquationChange={setEquation}
-                  selectedExampleId={selectedExampleId}
-                  onSelectExampleId={setSelectedExampleId}
-                  solverState={solverState}
-                  apiStatus={health.status}
-                  onRefreshApi={health.refresh}
-                />
-              }
-            />
-            <Route path="/about" element={<AboutPage health={health} />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </div>
-      </MainLayout>
+      {location.pathname === "/" ? (
+        <HomePage />
+      ) : (
+        <MainLayout apiStatus={health.status} onRefreshApi={health.refresh}>
+          <div key={location.pathname} className="animate-panel-in">
+            <Routes>
+              <Route
+                path="/solver"
+                element={
+                  <EquationSolverPage
+                    equation={equation}
+                    onEquationChange={setEquation}
+                    selectedExampleId={selectedExampleId}
+                    onSelectExampleId={setSelectedExampleId}
+                    solverState={solverState}
+                    apiStatus={health.status}
+                    onRefreshApi={health.refresh}
+                  />
+                }
+              />
+              <Route path="/methods" element={<Navigate to="/methods/factorization" replace />} />
+              <Route
+                path="/methods/:methodId"
+                element={
+                  <MethodRouteWrapper
+                    showcaseState={showcaseState}
+                    onTryInSolver={handleTryMethodInSolver}
+                    apiStatus={health.status}
+                    onRefreshApi={health.refresh}
+                  />
+                }
+              />
+              <Route
+                path="/graphs"
+                element={
+                  <GraphAnalysisPage
+                    equation={equation}
+                    onEquationChange={setEquation}
+                    selectedExampleId={selectedExampleId}
+                    onSelectExampleId={setSelectedExampleId}
+                    solverState={solverState}
+                    apiStatus={health.status}
+                    onRefreshApi={health.refresh}
+                  />
+                }
+              />
+              <Route path="/about" element={<AboutPage health={health} />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </div>
+        </MainLayout>
+      )}
     </MotionConfig>
   );
 }

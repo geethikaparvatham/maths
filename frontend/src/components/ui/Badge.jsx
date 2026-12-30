@@ -1,11 +1,11 @@
 const TONE_CLASSES = {
-  navy: "bg-[#101B35] text-white border-[#101B35]",
-  blue: "bg-[#EEF3FF] text-[#2449C5] border-[#C7D6F7]",
-  primary: "bg-[#EEF3FF] text-[#101B35] border-[#C7D6F7]",
-  solidBlue: "bg-[#2449C5] text-white border-[#2449C5]",
-  outline: "bg-white text-[#101B35] border-[#93B0F0]",
-  slate: "bg-slate-100 text-[#475569] border-[#E5E7EB]",
-  dark: "bg-[#101B35] text-blue-50 border-[#1E335C]",
+  navy: "bg-[#0C4A6E] text-white border-[#0C4A6E]",
+  blue: "bg-[#F0F9FF] text-[#0284C7] border-[#BAE6FD]",
+  primary: "bg-[#F0F9FF] text-[#0C4A6E] border-[#BAE6FD]",
+  solidBlue: "bg-[#0284C7] text-white border-[#0284C7]",
+  outline: "bg-white text-[#0C4A6E] border-[#38BDF8]",
+  slate: "bg-slate-100 text-[#475569] border-[#E2EDF5]",
+  dark: "bg-[#0C4A6E] text-sky-50 border-[#164E63]",
 };
 
 /**

@@ -46,7 +46,7 @@ export function MainLayout({ apiStatus, onRefreshApi, children }) {
   const { crumb, title } = getRouteHeader(location.pathname);
 
   return (
-    <div className="flex min-h-screen bg-[#F8FAFC] text-[#172033]">
+    <div className="flex min-h-screen bg-[#F0F9FF] text-[#0C4A6E]">
       <SidebarNav
         collapsed={sidebarCollapsed}
         onToggleCollapse={() => setSidebarCollapsed((prev) => !prev)}
@@ -55,13 +55,13 @@ export function MainLayout({ apiStatus, onRefreshApi, children }) {
       />
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between gap-4 border-b border-[#E5E7EB] bg-white/95 px-4 backdrop-blur sm:px-6">
+        <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between gap-4 border-b border-[#DCE9F2] bg-white/95 px-4 backdrop-blur sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open navigation menu"
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-[#E5E7EB] bg-white text-[#172033] hover:bg-[#EEF3FF] hover:text-[#2449C5] lg:hidden"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-[#E2EDF5] bg-white text-[#0C4A6E] hover:bg-[#F0F9FF] hover:text-[#0284C7] lg:hidden"
             >
               <Menu className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -69,9 +69,9 @@ export function MainLayout({ apiStatus, onRefreshApi, children }) {
               <div className="hidden items-center gap-1.5 text-[11px] font-medium text-[#64748B] sm:flex">
                 <span>Smart Solver</span>
                 <span className="text-slate-300">/</span>
-                <span className="text-[#2449C5]">{crumb}</span>
+                <span className="text-[#0284C7]">{crumb}</span>
               </div>
-              <h1 className="truncate text-[16.5px] font-semibold leading-tight tracking-[-0.015em] text-[#172033]">
+              <h1 className="truncate text-[16.5px] font-semibold leading-tight tracking-[-0.015em] text-[#0C4A6E]">
                 {title}
               </h1>
             </div>
@@ -84,7 +84,7 @@ export function MainLayout({ apiStatus, onRefreshApi, children }) {
               onClick={onRefreshApi}
               title="Check backend connection"
               aria-label="Check backend connection"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] border border-[#E5E7EB] bg-white text-[#64748B] transition-colors hover:border-[#C7D6F7] hover:bg-[#EEF3FF] hover:text-[#2449C5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3565E8]/30"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] border border-[#E2EDF5] bg-white text-[#64748B] transition-colors hover:border-[#BAE6FD] hover:bg-[#F0F9FF] hover:text-[#0284C7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0EA5E9]/30"
             >
               <RefreshCw
                 className={`h-3.5 w-3.5 ${apiStatus === "loading" ? "animate-spin" : ""}`}
@@ -97,7 +97,7 @@ export function MainLayout({ apiStatus, onRefreshApi, children }) {
               title={isDark ? "Switch to light mode" : "Switch to dark mode"}
               aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
               aria-pressed={isDark}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] border border-[#E5E7EB] bg-white text-[#64748B] transition-colors hover:border-[#C7D6F7] hover:bg-[#EEF3FF] hover:text-[#2449C5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3565E8]/30"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] border border-[#E2EDF5] bg-white text-[#64748B] transition-colors hover:border-[#BAE6FD] hover:bg-[#F0F9FF] hover:text-[#0284C7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0EA5E9]/30"
             >
               {isDark ? (
                 <Sun className="h-3.5 w-3.5" aria-hidden="true" />
@@ -108,11 +108,11 @@ export function MainLayout({ apiStatus, onRefreshApi, children }) {
           </div>
         </header>
 
-        <main className="flex-1 bg-[#F8FAFC] px-4 py-6 sm:px-6 lg:px-8">
+        <main className="flex-1 bg-[#F0F9FF] px-4 py-6 sm:px-6 lg:px-8">
           <div className="mx-auto w-full max-w-6xl">{children}</div>
         </main>
 
-        <footer className="border-t border-[#E5E7EB] bg-white px-4 py-3 text-[11px] text-[#64748B] sm:px-6 lg:px-8">
+        <footer className="border-t border-[#DCE9F2] bg-white px-4 py-3 text-[11px] text-[#64748B] sm:px-6 lg:px-8">
           <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-2">
             <span>Smart Equation Solver &amp; Graph Analyzer</span>
           </div>

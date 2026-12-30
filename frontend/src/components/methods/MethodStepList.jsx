@@ -15,14 +15,14 @@ export function MethodStepList({ steps = [], maxPreview = null }) {
           className="rounded-xl border border-slate-200/80 bg-[#F8FAFC]/65 px-3.5 py-2.5"
         >
           <div className="flex items-start gap-2.5">
-            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#101B35] font-mono text-[10px] font-semibold text-white">
+            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0C4A6E] font-mono text-[10px] font-semibold text-white">
               {step.step_number}
             </span>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-xs font-semibold text-[#101B35]">{step.title}</p>
+                <p className="text-xs font-semibold text-[#0C4A6E]">{step.title}</p>
                 {step.property_used && (
-                  <span className="rounded border border-[#D6E0FA] bg-[#EEF3FF] px-1.5 py-0.5 text-[10px] font-medium text-[#2449C5]">
+                  <span className="rounded border border-[#BAE6FD] bg-[#F0F9FF] px-1.5 py-0.5 text-[10px] font-medium text-[#0284C7]">
                     {step.property_used}
                   </span>
                 )}
@@ -31,7 +31,7 @@ export function MethodStepList({ steps = [], maxPreview = null }) {
                 {step.explanation}
               </p>
               {step.latex && (
-                <div className="mt-1.5 overflow-x-auto rounded-lg border border-[#D6E0FA] bg-white px-3 py-1.5 text-[#101B35]">
+                <div className="mt-1.5 overflow-x-auto rounded-lg border border-[#BAE6FD] bg-white px-3 py-1.5 text-[#0C4A6E]">
                   <MathFormula latex={step.latex} className="text-xs" />
                 </div>
               )}

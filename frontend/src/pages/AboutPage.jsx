@@ -20,7 +20,7 @@ export function AboutPage({ health }) {
       </Card>
 
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-        <Card title="Supported Equations" action={<Sigma className="h-4 w-4 text-[#2449C5]" aria-hidden="true" />}>
+        <Card title="Supported Equations" action={<Sigma className="h-4 w-4 text-[#0284C7]" aria-hidden="true" />}>
           <ul className="space-y-2 text-xs leading-relaxed text-slate-700">
             <li>• Linear, quadratic, cubic, quartic, and higher-degree polynomials (up to degree 20)</li>
             <li>• Reciprocal (<code className="font-mono">P(x) = xⁿP(1/x)</code>) and anti-reciprocal (<code className="font-mono">P(x) = −xⁿP(1/x)</code>) equations</li>
@@ -30,7 +30,7 @@ export function AboutPage({ health }) {
           </ul>
         </Card>
 
-        <Card title="Solving Methods" action={<Cpu className="h-4 w-4 text-[#101B35]" aria-hidden="true" />}>
+        <Card title="Solving Methods" action={<Cpu className="h-4 w-4 text-[#0C4A6E]" aria-hidden="true" />}>
           <ul className="space-y-2 text-xs leading-relaxed text-slate-700">
             <li>• <strong>Factorization:</strong> exact rational factoring + biquadratic <code className="font-mono">u = x²</code> recognition</li>
             <li>• <strong>Substitution:</strong> <code className="font-mono">y = x + 1/x</code> reduction for reciprocal &amp; anti-reciprocal polynomials</li>
@@ -39,7 +39,7 @@ export function AboutPage({ health }) {
           </ul>
         </Card>
 
-        <Card title="Graph & Complex Plane Features" action={<LineChart className="h-4 w-4 text-[#2449C5]" aria-hidden="true" />}>
+        <Card title="Graph & Complex Plane Features" action={<LineChart className="h-4 w-4 text-[#0284C7]" aria-hidden="true" />}>
           <ul className="space-y-2 text-xs leading-relaxed text-slate-700">
             <li>• Interactive Plotly.js curve <code className="font-mono">y = P(x)</code> with progressive drawing animation</li>
             <li>• Real root markers (simple, repeated, approximate) and turning-point markers</li>
@@ -48,7 +48,7 @@ export function AboutPage({ health }) {
           </ul>
         </Card>
 
-        <Card title="Safety & Verification" action={<ShieldCheck className="h-4 w-4 text-[#101B35]" aria-hidden="true" />}>
+        <Card title="Safety & Verification" action={<ShieldCheck className="h-4 w-4 text-[#0C4A6E]" aria-hidden="true" />}>
           <ul className="space-y-2 text-xs leading-relaxed text-slate-700">
             <li>• Custom recursive-descent parsers on both frontend and backend — zero <code className="font-mono">eval()</code> or <code className="font-mono">exec()</code></li>
             <li>• Independent substitution checks every root against the original polynomial <code className="font-mono">P(r)</code></li>

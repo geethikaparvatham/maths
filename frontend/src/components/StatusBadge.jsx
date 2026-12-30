@@ -1,15 +1,15 @@
 import { AlertCircle, CheckCircle2, LoaderCircle } from "lucide-react";
 
 const LIGHT_STYLES = {
-  online: "border-[#C7D6F7] bg-[#EEF3FF] text-[#101B35]",
-  loading: "border-[#E5E7EB] bg-[#F8FAFC] text-[#64748B]",
-  offline: "border-[#101B35]/35 bg-white text-[#101B35]",
+  online: "border-[#BAE6FD] bg-[#F0F9FF] text-[#0C4A6E]",
+  loading: "border-[#E2EDF5] bg-[#F8FAFC] text-[#64748B]",
+  offline: "border-[#0C4A6E]/35 bg-white text-[#0C4A6E]",
 };
 
 const DARK_STYLES = {
-  online: "border-[#3565E8]/45 bg-[#1B3368] text-[#D6E0FA]",
-  loading: "border-white/15 bg-white/10 text-blue-100",
-  offline: "border-white/25 bg-[#101B35] text-blue-50",
+  online: "border-[#0EA5E9]/45 bg-[#075985] text-[#BAE6FD]",
+  loading: "border-white/15 bg-white/10 text-sky-100",
+  offline: "border-white/25 bg-[#0C4A6E] text-sky-50",
 };
 
 const STATUS_META = {
